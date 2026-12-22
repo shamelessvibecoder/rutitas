@@ -508,4 +508,510 @@
 
     irAlHash(true);
   }
+
+  var calendario = document.getElementById("calendario-ferias");
+  if (calendario) {
+    var mesesCalendario = [
+      "enero", "febrero", "marzo", "abril", "mayo", "junio",
+      "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ];
+    var diasSemanaCalendario = [
+      "lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"
+    ];
+    var anioCalendario = 2027;
+    var eventosCalendario = [
+      {
+        mes: 1,
+        fecha: "Por confirmar",
+        estado: "por-confirmar",
+        estadoTexto: "Por confirmar",
+        titulo: "Porrat i Calderes de Sant Antoni i Fira Modernista",
+        municipio: "Oliva",
+        zona: "Safor",
+        detalle: "Programa de 2027 pendiente; la edición de 2026 fue del 9 al 11 de enero.",
+        fuente: "https://www.oliva.es/va/pagina/porrat-i-calderes-de-sant-antoni",
+        fuenteTexto: "Ayuntamiento de Oliva"
+      },
+      {
+        mes: 6,
+        fecha: "Por confirmar",
+        estado: "por-confirmar",
+        estadoTexto: "Por confirmar",
+        titulo: "Fira Modernista",
+        municipio: "Carcaixent",
+        zona: "Ribera Alta",
+        detalle: "Fecha de 2027 pendiente; la XI edición de 2026 fue del 12 al 14 de junio.",
+        fuente: "https://www.carcaixent.es/va/pagina/fira-modernista/xi-fira-modernista",
+        fuenteTexto: "Ayuntamiento de Carcaixent"
+      },
+      {
+        mes: 6,
+        fecha: "Por confirmar",
+        estado: "por-confirmar",
+        estadoTexto: "Por confirmar",
+        titulo: "Fira i Festes",
+        municipio: "Oliva",
+        zona: "Safor",
+        detalle: "Fecha de 2027 pendiente; la edición de 2026 fue del 12 al 21 de junio.",
+        fuente: "https://www.oliva.es/va/noticia/oliva-presenta-programacio-fira-i-festes-2026-del-12-al-21-juny",
+        fuenteTexto: "Ayuntamiento de Oliva"
+      },
+      {
+        mes: 7,
+        fecha: "Por confirmar",
+        estado: "por-confirmar",
+        estadoTexto: "Por confirmar",
+        titulo: "Fira de Sant Jaume",
+        municipio: "Tavernes de la Valldigna",
+        zona: "Safor",
+        detalle: "Fecha de 2027 pendiente; la XXXII edición de 2026 se celebró del 24 al 26 de julio.",
+        fuente: "https://www.tavernes.es/va/pagina/fira-sant-jaume",
+        fuenteTexto: "Ayuntamiento de Tavernes de la Valldigna"
+      },
+      {
+        mes: 8,
+        inicio: "2027-08-18",
+        fin: "2027-08-29",
+        fecha: "18–29 de agosto",
+        estado: "confirmada",
+        estadoTexto: "Confirmada",
+        titulo: "Feria y Fiesta de la Vendimia (LXXVIII edición)",
+        municipio: "Requena",
+        zona: "Requena-Utiel",
+        detalle: "Fechas fijadas por la asociación organizadora.",
+        fuente: "https://www.fiestavendimiarequena.com/fiestas/edicion-actual/",
+        fuenteTexto: "Fiesta de la Vendimia de Requena"
+      },
+      {
+        mes: 8,
+        inicio: "2027-08-25",
+        fin: "2027-08-25",
+        fecha: "25 de agosto",
+        estado: "confirmada",
+        estadoTexto: "Confirmada",
+        titulo: "La Tomatina (80 edición)",
+        municipio: "Buñol",
+        zona: "Hoya de Buñol",
+        detalle: "Miércoles 25 de agosto, último miércoles del mes; figura como fiesta local en el BOP de Valencia de 20 de noviembre de 2026. El programa detallado aún no está publicado.",
+        fuente: "https://tomatina.es/",
+        fuenteTexto: "La Tomatina"
+      },
+      {
+        mes: 9,
+        inicio: "2027-09-07",
+        fin: "2027-09-08",
+        fecha: "7–8 de septiembre",
+        estado: "fecha-fija",
+        estadoTexto: "Fecha fija",
+        titulo: "Festes de la Mare de Déu de la Salut",
+        municipio: "Algemesí",
+        zona: "Ribera Baixa",
+        detalle: "Fechas fijas cada año; el Patronato de la Festa y el Ayuntamiento programan los actos. El programa de 2027 todavía no está en la web.",
+        fuente: "https://www.festapatrimonialgemesi.com/7-i-8-de-setembre",
+        fuenteTexto: "Patronato de la Festa de Algemesí"
+      },
+      {
+        mes: 10,
+        fecha: "Por confirmar",
+        estado: "por-confirmar",
+        estadoTexto: "Por confirmar",
+        titulo: "Fira Alzira Oberta",
+        municipio: "Alzira",
+        zona: "Ribera Alta",
+        detalle: "Fecha de 2027 pendiente; la XVI edición de 2026 fue del 16 al 18 de octubre.",
+        fuente: "https://alzira.es/alzira-celebra-la-xvi-fira-alzira-oberta-del-16-al-18-octubre/",
+        fuenteTexto: "Ayuntamiento de Alzira"
+      },
+      {
+        mes: 10,
+        fecha: "Por confirmar (octubre–noviembre)",
+        estado: "por-confirmar",
+        estadoTexto: "Por confirmar",
+        titulo: "Fira de Tots Sants",
+        municipio: "Cocentaina",
+        zona: "El Comtat",
+        detalle: "Fecha de 2027 pendiente; la edición de 2026 fue del 30 de octubre al 1 de noviembre.",
+        fuente: "https://www.firadecocentaina.org/es/programacion-oficial-2026",
+        fuenteTexto: "Fira de Cocentaina"
+      },
+      {
+        mes: 11,
+        inicio: "2027-11-19",
+        fin: "2027-11-22",
+        fecha: "19–22 de noviembre (previstas)",
+        estado: "prevista",
+        estadoTexto: "Previstas",
+        titulo: "Fira d'Ontinyent",
+        municipio: "Ontinyent",
+        zona: "Vall d'Albaida",
+        detalle: "El lunes 22 de noviembre es festivo local en el calendario oficial de 2027; el programa sigue la regla del tercer fin de semana de noviembre y está pendiente de publicación.",
+        fuente: "https://turisme.ontinyent.es/ontinyent/Web_php/index.php?contenido=descripcion&id_boto=107&title=la-feria-de-ontinyent",
+        fuenteTexto: "Turisme Ontinyent"
+      },
+      {
+        mes: 11,
+        fecha: "Por confirmar",
+        estado: "por-confirmar",
+        estadoTexto: "Por confirmar",
+        titulo: "Fira de Fires",
+        municipio: "Ondara",
+        zona: "Marina Alta",
+        detalle: "Fecha de 2027 pendiente; la edición de 2026 fue del 14 al 22 de noviembre.",
+        fuente: "https://laveu.ondara.org/2026/11/02/ondara-presenta-la-fira-de-fires-2026-una-edicio-renovada-que-posa-en-valor-la-identitat-les-tradicions-i-els-sabors-de-la-marina-alta/",
+        fuenteTexto: "La Veu d'Ondara"
+      },
+      {
+        mes: 12,
+        fecha: "Por confirmar",
+        estado: "por-confirmar",
+        estadoTexto: "Por confirmar",
+        titulo: "Semana Cultural de la Naranja y Mostra de la Taronja",
+        municipio: "Carcaixent",
+        zona: "Ribera Alta",
+        detalle: "Fecha de 2027 pendiente; la IV Semana Cultural de 2026 fue del 14 al 20 de diciembre y la Mostra, del 18 al 20.",
+        fuente: "https://bressoldelataronja.carcaixent.es/",
+        fuenteTexto: "Bressol de la Taronja"
+      },
+      {
+        mes: 12,
+        fecha: "Por confirmar",
+        estado: "por-confirmar",
+        estadoTexto: "Por confirmar",
+        titulo: "Fira de Nadal",
+        municipio: "Alzira",
+        zona: "Ribera Alta",
+        detalle: "Fecha de 2027 pendiente; la edición de 2026 se inauguró el 18 de diciembre.",
+        fuente: "https://alzira.es/alzira-presenta-un-nadal-amb-un-betlem-monumental-a-la-placa-major-i-una-gran-festa-de-cap-dany-amb-orquestra/",
+        fuenteTexto: "Ayuntamiento de Alzira"
+      }
+    ];
+
+    var diasContenedor = document.getElementById("calendario-dias");
+    var selectorMes = document.getElementById("calendario-selector");
+    var botonAnterior = document.getElementById("calendario-anterior");
+    var botonSiguiente = document.getElementById("calendario-siguiente");
+    var refHoy = document.getElementById("calendario-hoy");
+    var refMes = document.getElementById("calendario-mes");
+    var refDia = document.getElementById("calendario-dia-referencia");
+    var listaMes = document.getElementById("calendario-eventos");
+    var listaDia = document.getElementById("calendario-dia-eventos");
+    var tituloSeleccion = document.getElementById("calendario-seleccion-titulo");
+    var tituloLista = document.getElementById("calendario-lista-titulo");
+    var estadoLista = document.getElementById("calendario-lista-estado");
+    var hoyCalendario = new Date();
+    var mesVisible = hoyCalendario.getFullYear() === anioCalendario
+      ? hoyCalendario.getMonth()
+      : 0;
+    var seleccionCalendario = null;
+
+    var capitalizarCalendario = function (texto) {
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    };
+
+    var formatearFechaCalendario = function (fecha) {
+      return diasSemanaCalendario[(fecha.getDay() + 6) % 7] +
+        ", " + fecha.getDate() +
+        " de " + mesesCalendario[fecha.getMonth()] +
+        " de " + fecha.getFullYear();
+    };
+
+    var parsearFechaCalendario = function (iso) {
+      var partes = iso.split("-");
+      return new Date(
+        parseInt(partes[0], 10),
+        parseInt(partes[1], 10) - 1,
+        parseInt(partes[2], 10)
+      );
+    };
+
+    var mismoDiaCalendario = function (a, b) {
+      return a.getFullYear() === b.getFullYear() &&
+        a.getMonth() === b.getMonth() &&
+        a.getDate() === b.getDate();
+    };
+
+    var eventosDelDiaCalendario = function (fecha) {
+      return eventosCalendario.filter(function (evento) {
+        if (!evento.inicio || !evento.fin) {
+          return false;
+        }
+        var inicio = parsearFechaCalendario(evento.inicio);
+        var fin = parsearFechaCalendario(evento.fin);
+        return fecha >= inicio && fecha <= fin;
+      });
+    };
+
+    var eventosDelMesCalendario = function (mes) {
+      var primero = new Date(anioCalendario, mes, 1);
+      var ultimo = new Date(anioCalendario, mes + 1, 0);
+      return eventosCalendario.filter(function (evento) {
+        if (evento.mes === mes + 1) {
+          return true;
+        }
+        if (evento.inicio && evento.fin) {
+          var inicio = parsearFechaCalendario(evento.inicio);
+          var fin = parsearFechaCalendario(evento.fin);
+          return inicio <= ultimo && fin >= primero;
+        }
+        return false;
+      });
+    };
+
+    var primerDiaConEventoCalendario = function (mes) {
+      var dias = [];
+      eventosDelMesCalendario(mes).forEach(function (evento) {
+        if (!evento.inicio) {
+          return;
+        }
+        var inicio = parsearFechaCalendario(evento.inicio);
+        if (inicio.getFullYear() === anioCalendario && inicio.getMonth() === mes) {
+          dias.push(inicio.getDate());
+        }
+      });
+      if (dias.length) {
+        return Math.min.apply(null, dias);
+      }
+      if (hoyCalendario.getFullYear() === anioCalendario && hoyCalendario.getMonth() === mes) {
+        return hoyCalendario.getDate();
+      }
+      return 1;
+    };
+
+    var crearEventoCalendario = function (evento) {
+      var item = document.createElement("li");
+      item.className = "calendario-evento";
+      item.setAttribute("data-estado", evento.estado);
+
+      var meta = document.createElement("div");
+      meta.className = "calendario-evento-meta";
+
+      var fecha = document.createElement("span");
+      fecha.className = "calendario-fecha";
+      fecha.textContent = evento.fecha;
+      meta.appendChild(fecha);
+
+      var estado = document.createElement("span");
+      estado.className = "insignia calendario-estado calendario-estado-" + evento.estado;
+      estado.textContent = evento.estadoTexto;
+      meta.appendChild(estado);
+      item.appendChild(meta);
+
+      var titulo = document.createElement("h4");
+      titulo.textContent = evento.titulo;
+      item.appendChild(titulo);
+
+      var lugar = document.createElement("p");
+      lugar.className = "calendario-lugar";
+      lugar.textContent = evento.municipio + " · " + evento.zona;
+      item.appendChild(lugar);
+
+      var detalle = document.createElement("p");
+      detalle.className = "calendario-detalle";
+      detalle.textContent = evento.detalle;
+      item.appendChild(detalle);
+
+      var fuente = document.createElement("p");
+      fuente.className = "calendario-fuente";
+      var enlace = document.createElement("a");
+      enlace.href = evento.fuente;
+      enlace.rel = "noopener noreferrer";
+      enlace.textContent = evento.fuenteTexto || "Fuente oficial";
+      fuente.appendChild(enlace);
+      item.appendChild(fuente);
+
+      return item;
+    };
+
+    var actualizarDetalleDiaCalendario = function () {
+      if (!seleccionCalendario || !diasContenedor) {
+        return;
+      }
+      var fechaSeleccionada = new Date(
+        anioCalendario,
+        seleccionCalendario.mes,
+        seleccionCalendario.dia
+      );
+      if (refDia) {
+        refDia.textContent = "Día seleccionado: " + formatearFechaCalendario(fechaSeleccionada);
+      }
+      if (tituloSeleccion) {
+        tituloSeleccion.textContent = capitalizarCalendario(formatearFechaCalendario(fechaSeleccionada));
+      }
+      var botonesDia = diasContenedor.querySelectorAll(".calendario-dia");
+      Array.prototype.forEach.call(botonesDia, function (boton) {
+        var dia = parseInt(boton.getAttribute("data-dia"), 10);
+        boton.setAttribute("aria-pressed", dia === seleccionCalendario.dia ? "true" : "false");
+      });
+      if (!listaDia) {
+        return;
+      }
+      while (listaDia.firstChild) {
+        listaDia.removeChild(listaDia.firstChild);
+      }
+      var eventosDia = eventosDelDiaCalendario(fechaSeleccionada);
+      if (!eventosDia.length) {
+        var vacio = document.createElement("li");
+        vacio.className = "calendario-vacio";
+        vacio.textContent = "Sin citas en este día. Consulta las citas del mes.";
+        listaDia.appendChild(vacio);
+        return;
+      }
+      eventosDia.forEach(function (evento) {
+        listaDia.appendChild(crearEventoCalendario(evento));
+      });
+    };
+
+    var renderizarMesCalendario = function () {
+      if (refMes) {
+        refMes.textContent = "Mostrando: " + mesesCalendario[mesVisible] + " de " + anioCalendario;
+      }
+      if (selectorMes) {
+        selectorMes.value = String(mesVisible);
+      }
+      if (botonAnterior) {
+        botonAnterior.disabled = mesVisible === 0;
+      }
+      if (botonSiguiente) {
+        botonSiguiente.disabled = mesVisible === 11;
+      }
+
+      if (diasContenedor) {
+        while (diasContenedor.firstChild) {
+          diasContenedor.removeChild(diasContenedor.firstChild);
+        }
+        var primerDiaSemana = (new Date(anioCalendario, mesVisible, 1).getDay() + 6) % 7;
+        var totalDias = new Date(anioCalendario, mesVisible + 1, 0).getDate();
+        var celdasVacias = function () {
+          var vacia = document.createElement("span");
+          vacia.className = "calendario-celda-vacia";
+          vacia.setAttribute("aria-hidden", "true");
+          diasContenedor.appendChild(vacia);
+        };
+        var i;
+        for (i = 0; i < primerDiaSemana; i += 1) {
+          celdasVacias();
+        }
+        for (i = 1; i <= totalDias; i += 1) {
+          var fecha = new Date(anioCalendario, mesVisible, i);
+          var eventosDia = eventosDelDiaCalendario(fecha);
+          var boton = document.createElement("button");
+          boton.type = "button";
+          boton.className = "calendario-dia";
+          boton.setAttribute("data-dia", String(i));
+          boton.setAttribute("aria-pressed", seleccionCalendario && seleccionCalendario.dia === i ? "true" : "false");
+          if (mismoDiaCalendario(fecha, hoyCalendario)) {
+            boton.classList.add("calendario-dia-hoy");
+          }
+          var etiqueta = capitalizarCalendario(formatearFechaCalendario(fecha));
+          if (eventosDia.length) {
+            etiqueta += ". " + eventosDia.length +
+              (eventosDia.length === 1 ? " cita: " : " citas: ") +
+              eventosDia.map(function (evento) {
+                return evento.titulo;
+              }).join("; ");
+          } else {
+            etiqueta += ". Sin citas.";
+          }
+          boton.setAttribute("aria-label", etiqueta);
+
+          var numero = document.createElement("span");
+          numero.className = "calendario-numero";
+          numero.textContent = String(i);
+          boton.appendChild(numero);
+
+          if (eventosDia.length) {
+            var puntos = document.createElement("span");
+            puntos.className = "calendario-puntos";
+            puntos.setAttribute("aria-hidden", "true");
+            eventosDia.slice(0, 3).forEach(function (evento) {
+              var punto = document.createElement("span");
+              var tipo = evento.estado === "fecha-fija" ? "confirmada" : evento.estado;
+              punto.className = "calendario-punto calendario-punto-" + tipo;
+              puntos.appendChild(punto);
+            });
+            boton.appendChild(puntos);
+          }
+          diasContenedor.appendChild(boton);
+        }
+        var restantes = (7 - ((primerDiaSemana + totalDias) % 7)) % 7;
+        for (i = 0; i < restantes; i += 1) {
+          celdasVacias();
+        }
+      }
+
+      if (tituloLista) {
+        tituloLista.textContent = "Citas de " + mesesCalendario[mesVisible];
+      }
+      if (listaMes) {
+        while (listaMes.firstChild) {
+          listaMes.removeChild(listaMes.firstChild);
+        }
+        var eventosMes = eventosDelMesCalendario(mesVisible);
+        if (estadoLista) {
+          estadoLista.textContent = eventosMes.length === 0
+            ? "Sin citas documentadas en este mes."
+            : eventosMes.length + (eventosMes.length === 1 ? " cita documentada." : " citas documentadas.");
+        }
+        if (!eventosMes.length) {
+          var vacioMes = document.createElement("li");
+          vacioMes.className = "calendario-vacio";
+          vacioMes.textContent = "No hay ferias ni mercados con fuente oficial para este mes en el calendario de 2027.";
+          listaMes.appendChild(vacioMes);
+        } else {
+          eventosMes.forEach(function (evento) {
+            listaMes.appendChild(crearEventoCalendario(evento));
+          });
+        }
+      }
+    };
+
+    var irAlMesCalendario = function (mes) {
+      mesVisible = Math.max(0, Math.min(11, mes));
+      seleccionCalendario = {
+        mes: mesVisible,
+        dia: primerDiaConEventoCalendario(mesVisible)
+      };
+      renderizarMesCalendario();
+      actualizarDetalleDiaCalendario();
+    };
+
+    if (refHoy) {
+      refHoy.textContent = "Hoy es " + formatearFechaCalendario(hoyCalendario) + ".";
+    }
+    if (diasContenedor) {
+      diasContenedor.addEventListener("click", function (evento) {
+        var boton = evento.target.closest ? evento.target.closest(".calendario-dia") : null;
+        if (!boton || !diasContenedor.contains(boton)) {
+          return;
+        }
+        var dia = parseInt(boton.getAttribute("data-dia"), 10);
+        if (!dia) {
+          return;
+        }
+        seleccionCalendario = { mes: mesVisible, dia: dia };
+        actualizarDetalleDiaCalendario();
+      });
+    }
+    if (selectorMes) {
+      selectorMes.addEventListener("change", function () {
+        irAlMesCalendario(parseInt(selectorMes.value, 10));
+      });
+    }
+    if (botonAnterior) {
+      botonAnterior.addEventListener("click", function () {
+        if (mesVisible > 0) {
+          irAlMesCalendario(mesVisible - 1);
+        }
+      });
+    }
+    if (botonSiguiente) {
+      botonSiguiente.addEventListener("click", function () {
+        if (mesVisible < 11) {
+          irAlMesCalendario(mesVisible + 1);
+        }
+      });
+    }
+
+    irAlMesCalendario(mesVisible);
+  }
 })();

@@ -23,6 +23,7 @@
       <nav class="site-nav" aria-label="Navegación principal">
         <a href="index.html" aria-current="page">Inicio</a>
         <a href="#rutas">Rutas</a>
+        <a href="#ferias">Ferias</a>
         <a href="esmorzar.html">«Esmorzar»</a>
         <a href="#fuentes">Fuentes</a>
         <a href="creditos.html">Créditos</a>
@@ -342,6 +343,77 @@
       </div>
     </section>
 
+    <section class="seccion" id="ferias" aria-labelledby="titulo-ferias">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <p class="etiqueta">Calendario 2027</p>
+          <h2 id="titulo-ferias">Ferias y mercados cerca de Sueca</h2>
+          <p>Trece citas en municipios candidatos a menos de 90 minutos de Sueca. Solo se colocan en el calendario las fechas que constan en una fuente oficial; las que aún no tienen fecha de 2027 quedan en su mes como «Por confirmar» con la última edición documentada.</p>
+        </div>
+
+        <div class="calendario-ferias" id="calendario-ferias">
+          <div class="calendario-cabecera">
+            <div class="calendario-referencia">
+              <p class="calendario-hoy" id="calendario-hoy">Hoy es 22 de diciembre de 2026.</p>
+              <h3 class="calendario-mes" id="calendario-mes" aria-live="polite">Mostrando: enero de 2027</h3>
+              <p class="calendario-dia-referencia" id="calendario-dia-referencia">Día seleccionado: 1 de enero de 2027</p>
+            </div>
+            <div class="calendario-controles" role="group" aria-label="Navegación del calendario">
+              <button class="calendario-boton" type="button" id="calendario-anterior" aria-label="Mes anterior">← Anterior</button>
+              <label class="calendario-selector">Mes
+                <select id="calendario-selector">
+                  <option value="0">Enero</option>
+                  <option value="1">Febrero</option>
+                  <option value="2">Marzo</option>
+                  <option value="3">Abril</option>
+                  <option value="4">Mayo</option>
+                  <option value="5">Junio</option>
+                  <option value="6">Julio</option>
+                  <option value="7">Agosto</option>
+                  <option value="8">Septiembre</option>
+                  <option value="9">Octubre</option>
+                  <option value="10">Noviembre</option>
+                  <option value="11">Diciembre</option>
+                </select>
+              </label>
+              <button class="calendario-boton" type="button" id="calendario-siguiente" aria-label="Mes siguiente">Siguiente →</button>
+            </div>
+          </div>
+
+          <ul class="calendario-leyenda" aria-label="Leyenda de estados">
+            <li><span class="calendario-punto calendario-punto-confirmada" aria-hidden="true"></span>Confirmada o fecha fija</li>
+            <li><span class="calendario-punto calendario-punto-prevista" aria-hidden="true"></span>Prevista, pendiente de programa</li>
+            <li><span class="calendario-punto calendario-punto-por-confirmar" aria-hidden="true"></span>Por confirmar</li>
+          </ul>
+
+          <div class="calendario-cuerpo">
+            <div class="calendario-mes-caja">
+              <div class="calendario-semana" aria-hidden="true">
+                <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+              </div>
+              <div class="calendario-dias" id="calendario-dias" aria-label="Días del mes"></div>
+            </div>
+
+            <div class="calendario-panel">
+              <div class="calendario-seleccion">
+                <h3 id="calendario-seleccion-titulo">Día seleccionado</h3>
+                <ul class="calendario-eventos calendario-eventos-dia" id="calendario-dia-eventos" aria-live="polite"></ul>
+              </div>
+              <div class="calendario-mes-lista">
+                <div class="calendario-lista-cabecera">
+                  <h3 id="calendario-lista-titulo">Citas del mes</h3>
+                  <p id="calendario-lista-estado"></p>
+                </div>
+                <ul class="calendario-eventos" id="calendario-eventos"></ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="calendario-nota">Las citas «Por confirmar» no se colocan en un día concreto: se muestran en su mes con la última edición documentada. Los mercados medievales y ferias sin fecha oficial para 2027 no entran hasta tener una fuente enlazada. Consulta siempre la fuente oficial antes de viajar.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="seccion" id="esmorzar" aria-labelledby="titulo-esmorzar">
       <div class="contenedor">
         <div class="seccion-cabecera">
@@ -359,10 +431,10 @@
             <p class="lugar-enlaces"><a href="esmorzar.html#visitados">Ver en Visitados</a> · <a href="esmorzar.html#ficha-ca-jessi">Ficha completa</a></p>
           </li>
           <li class="tarjeta-simple tarjeta-lugar tarjeta-visitado">
-            <p class="lugar-meta"><span class="insignia insignia-visitado">Visitado</span></p>
+            <p class="lugar-meta"><span class="insignia insignia-visitado">Visitado</span><span class="insignia insignia-valoracion-propia">Valoración propia · 4,9/5</span></p>
             <h3>El Bravo</h3>
             <p class="lugar-zona">Daimús · Restaurante Bravo · Carrer Crist Rei, 24</p>
-            <p>Restaurante y bar de «esmorzar» con terraza exterior, comedor amplio y cremaet. La valoración media de Google es 4,5/5 con 702 reseñas; el gasto más frecuente va de 10 a 20 € por persona.</p>
+            <p>Restaurante y bar de «esmorzar» con terraza exterior, comedor amplio y cremaet. La valoración propia es 4,9/5; la media de Google es 4,5/5 con 702 reseñas y el gasto más frecuente va de 10 a 20 € por persona.</p>
             <p class="lugar-enlaces"><a href="esmorzar.html#visitados">Ver en Visitados</a> · <a href="esmorzar.html#ficha-restaurante-bravo">Ficha completa</a></p>
           </li>
         </ul>
