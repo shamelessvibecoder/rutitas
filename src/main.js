@@ -923,12 +923,18 @@
             var puntos = document.createElement("span");
             puntos.className = "calendario-puntos";
             puntos.setAttribute("aria-hidden", "true");
-            eventosDia.slice(0, 3).forEach(function (evento) {
-              var punto = document.createElement("span");
-              var tipo = evento.estado === "fecha-fija" ? "confirmada" : evento.estado;
-              punto.className = "calendario-punto calendario-punto-" + tipo;
-              puntos.appendChild(punto);
+            var tieneConfirmada = eventosDia.some(function (evento) {
+              return evento.estado === "confirmada" || evento.estado === "fecha-fija";
             });
+            var tienePrevista = eventosDia.some(function (evento) {
+              return evento.estado === "prevista";
+            });
+            var tipoPunto = tieneConfirmada
+              ? "confirmada"
+              : (tienePrevista ? "prevista" : "por-confirmar");
+            var punto = document.createElement("span");
+            punto.className = "calendario-punto calendario-punto-" + tipoPunto;
+            puntos.appendChild(punto);
             boton.appendChild(puntos);
           }
           diasContenedor.appendChild(boton);

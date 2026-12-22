@@ -35,6 +35,7 @@
   --rating-text: #6B4300;
   --rating-muted: #6A4A21;
   --rating-star: #A05F00;
+  --calendario-confirmada: #1B2A4E;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -63,6 +64,7 @@
     --rating-text: #FFD58A;
     --rating-muted: #E8C893;
     --rating-star: #FFB74A;
+    --calendario-confirmada: #5B79B8;
     --sombra: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.35);
   }
 }
@@ -92,6 +94,7 @@
   --rating-text: #FFD58A;
   --rating-muted: #E8C893;
   --rating-star: #FFB74A;
+  --calendario-confirmada: #5B79B8;
   --sombra: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
@@ -1768,7 +1771,7 @@ a:hover {
   border-radius: 50%;
 }
 
-.calendario-punto-confirmada { background: var(--accent); }
+.calendario-punto-confirmada { background: var(--calendario-confirmada); }
 .calendario-punto-prevista { background: var(--rating-star); }
 .calendario-punto-por-confirmar { background: var(--muted); }
 
@@ -1858,8 +1861,8 @@ a:hover {
 }
 
 .calendario-puntos .calendario-punto {
-  width: 0.34rem;
-  height: 0.34rem;
+  width: 0.42rem;
+  height: 0.42rem;
 }
 
 .calendario-panel {
@@ -1915,7 +1918,7 @@ a:hover {
 
 .calendario-evento[data-estado="confirmada"],
 .calendario-evento[data-estado="fecha-fija"] {
-  border-left-color: var(--accent);
+  border-left-color: var(--calendario-confirmada);
 }
 
 .calendario-evento[data-estado="prevista"] {
