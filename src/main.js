@@ -522,6 +522,20 @@
     var eventosCalendario = [
       {
         mes: 1,
+        inicio: "2027-01-17",
+        fin: "2027-01-17",
+        fecha: "17 de enero",
+        estado: "confirmada",
+        estadoTexto: "Confirmada",
+        titulo: "Sant Antoni del Porquet 2027: bendición y desfile de animales",
+        municipio: "València",
+        zona: "València",
+        detalle: "Día grande el domingo 17 de enero en la calle Sagunt, junto a la parroquia de San Antonio Abad. La hoguera, el porrat y el mercado aún no tienen fechas publicadas para 2027; en 2026 la misa fue a las 10:00 y el desfile a las 11:15.",
+        fuente: "https://www.laguiago.com/comunidad-valenciana/valencia/sant-antoni-2027-valencia-bendicion-animales-programa/",
+        fuenteTexto: "La Guía Go!"
+      },
+      {
+        mes: 1,
         fecha: "Por confirmar",
         estado: "por-confirmar",
         estadoTexto: "Por confirmar",
@@ -961,7 +975,7 @@
         if (!eventosMes.length) {
           var vacioMes = document.createElement("li");
           vacioMes.className = "calendario-vacio";
-          vacioMes.textContent = "No hay ferias ni mercados con fuente oficial para este mes en el calendario de 2027.";
+          vacioMes.textContent = "No hay ferias ni mercados con fuente enlazada para este mes en el calendario de 2027.";
           listaMes.appendChild(vacioMes);
         } else {
           eventosMes.forEach(function (evento) {
