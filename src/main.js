@@ -1035,3 +1035,43 @@
     irAlMesCalendario(mesVisible);
   }
 })();
+
+/* «Leer más» en las fichas de bares de «esmorzar» */
+(function () {
+  "use strict";
+  var fichas = document.querySelectorAll(".tarjeta-esmorzar");
+  var controles = [];
+
+  Array.prototype.forEach.call(fichas, function (ficha, i) {
+    var datos = ficha.querySelector(".comer-datos");
+    if (!datos) return;
+    datos.id = datos.id || "datos-bar-" + i;
+
+    var boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "leer-mas";
+    boton.setAttribute("aria-controls", datos.id);
+
+    var abrir = function (abierta) {
+      ficha.classList.toggle("ficha-plegada", !abierta);
+      boton.setAttribute("aria-expanded", String(abierta));
+      boton.textContent = abierta ? "Leer menos" : "Leer más";
+    };
+    boton.addEventListener("click", function () {
+      abrir(boton.getAttribute("aria-expanded") !== "true");
+    });
+
+    datos.parentNode.insertBefore(boton, datos);
+    abrir(false);
+    controles.push({ ficha: ficha, abrir: abrir });
+  });
+
+  /* Un enlace directo a una ficha (#ficha-…) la muestra desplegada */
+  function abrirEnlazada() {
+    controles.forEach(function (c) {
+      if (c.ficha.id && "#" + c.ficha.id === window.location.hash) c.abrir(true);
+    });
+  }
+  window.addEventListener("hashchange", abrirEnlazada);
+  abrirEnlazada();
+})();

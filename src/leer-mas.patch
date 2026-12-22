@@ -1,0 +1,325 @@
+diff --git a/src/creditos.html b/src/creditos.html
+index 87bae7b..aa51608 100644
+--- a/src/creditos.html
++++ b/src/creditos.html
+@@ -7,8 +7,8 @@
+   <title>Créditos de imágenes y paletas — Rutitas</title>
+   <meta name="description" content="Créditos de las fotografías de Wikimedia Commons y de las paletas de color usadas en Rutitas.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="styles.css?v=20261222-4">
+-  <script src="main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="styles.css?v=20261222-5">
++  <script src="main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/esmorzar.html b/src/esmorzar.html
+index 4cc20d1..57c8073 100644
+--- a/src/esmorzar.html
++++ b/src/esmorzar.html
+@@ -7,8 +7,8 @@
+   <title>«Esmorzar» valenciano: 24 bares y 126 premios con filtros — Rutitas</title>
+   <meta name="description" content="Guía de «esmorzar» en las trece rutas desde Sueca: 24 bares con filtros, 2 visitados con notas propias y 126 fichas premiadas.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="styles.css?v=20261222-4">
+-  <script src="main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="styles.css?v=20261222-5">
++  <script src="main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/index.html b/src/index.html
+index 084cc37..e752f96 100644
+--- a/src/index.html
++++ b/src/index.html
+@@ -9,8 +9,8 @@
+   <meta name="description"
+     content="Trece rutas «Pet Friendly» desde Sueca por la Comunitat Valenciana, con restaurantes con terraza por 20 € o menos, 24 bares de «esmorzar» y 126 fichas premiadas.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="styles.css?v=20261222-4">
+-  <script src="main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="styles.css?v=20261222-5">
++  <script src="main.js?v=20261222-5" defer></script>
+   <!-- Rutitas Favicon -->
+   <link rel="icon" href="/rutitas/favicon.svg" type="image/svg+xml">
+   <link rel="icon" href="/rutitas/favicon.ico" sizes="any">
+diff --git a/src/main.js b/src/main.js
+index 862739e..82dd40d 100644
+--- a/src/main.js
++++ b/src/main.js
+@@ -1035,3 +1035,43 @@
+     irAlMesCalendario(mesVisible);
+   }
+ })();
++
++/* «Leer más» en las fichas de bares de «esmorzar» */
++(function () {
++  "use strict";
++  var fichas = document.querySelectorAll(".tarjeta-esmorzar");
++  var controles = [];
++
++  Array.prototype.forEach.call(fichas, function (ficha, i) {
++    var datos = ficha.querySelector(".comer-datos");
++    if (!datos) return;
++    datos.id = datos.id || "datos-bar-" + i;
++
++    var boton = document.createElement("button");
++    boton.type = "button";
++    boton.className = "leer-mas";
++    boton.setAttribute("aria-controls", datos.id);
++
++    var abrir = function (abierta) {
++      ficha.classList.toggle("ficha-plegada", !abierta);
++      boton.setAttribute("aria-expanded", String(abierta));
++      boton.textContent = abierta ? "Leer menos" : "Leer más";
++    };
++    boton.addEventListener("click", function () {
++      abrir(boton.getAttribute("aria-expanded") !== "true");
++    });
++
++    datos.parentNode.insertBefore(boton, datos);
++    abrir(false);
++    controles.push({ ficha: ficha, abrir: abrir });
++  });
++
++  /* Un enlace directo a una ficha (#ficha-…) la muestra desplegada */
++  function abrirEnlazada() {
++    controles.forEach(function (c) {
++      if (c.ficha.id && "#" + c.ficha.id === window.location.hash) c.abrir(true);
++    });
++  }
++  window.addEventListener("hashchange", abrirEnlazada);
++  abrirEnlazada();
++})();
+diff --git a/src/rutas/albufera.html b/src/rutas/albufera.html
+index dabcf55..40cf7f3 100644
+--- a/src/rutas/albufera.html
++++ b/src/rutas/albufera.html
+@@ -7,8 +7,8 @@
+   <title>Albufera y El Palmar — Rutitas</title>
+   <meta name="description" content="Ruta de un día por l'Albufera desde Sueca: Gola del Pujol, El Palmar y la Muntanyeta dels Sants. Embarcaderos, barracas y arrozales.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/anna.html b/src/rutas/anna.html
+index aeba8ce..f4a5c43 100644
+--- a/src/rutas/anna.html
++++ b/src/rutas/anna.html
+@@ -7,8 +7,8 @@
+   <title>Anna y el palacio de los Condes de Cervellón — Rutitas</title>
+   <meta name="description" content="Ruta a Anna desde Sueca alrededor del Castillo-Palacio de los Condes de Cervellón: visita guiada, casco urbano del agua, «esmorzar» en El Mosset +(57) y la Albufera de Anna.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/bocairent.html b/src/rutas/bocairent.html
+index 2b97305..b034b9b 100644
+--- a/src/rutas/bocairent.html
++++ b/src/rutas/bocairent.html
+@@ -7,8 +7,8 @@
+   <title>Bocairent — Rutitas</title>
+   <meta name="description" content="Ruta «Pet Friendly» de un día en Bocairent desde Sueca: Barri de la Vila, plaza del Ayuntamiento, miradores de la Sierra de Mariola y restaurantes con terraza que admiten perros.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/castellon.html b/src/rutas/castellon.html
+index d9ce10d..d7bf06e 100644
+--- a/src/rutas/castellon.html
++++ b/src/rutas/castellon.html
+@@ -7,8 +7,8 @@
+   <title>Castellón — Rutitas</title>
+   <meta name="description" content="Ruta de un día en Castellón de la Plana desde Sueca: Plaza Mayor, El Fadrí, Concatedral de Santa María, Museu de Belles Arts y «esmorzar» en El Perrico.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/chulilla.html b/src/rutas/chulilla.html
+index 0fc49e6..f5c0e74 100644
+--- a/src/rutas/chulilla.html
++++ b/src/rutas/chulilla.html
+@@ -7,8 +7,8 @@
+   <title>Chulilla — Rutitas</title>
+   <meta name="description" content="Ruta «Pet Friendly» de un día en Chulilla desde Sueca: Charco Azul, pasarelas colgantes del cañón del Turia, castillo, casco antiguo y restaurantes con terraza.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/cullera.html b/src/rutas/cullera.html
+index db06d27..2e9401a 100644
+--- a/src/rutas/cullera.html
++++ b/src/rutas/cullera.html
+@@ -7,8 +7,8 @@
+   <title>Cullera — Rutitas</title>
+   <meta name="description" content="Ruta de un día en Cullera desde Sueca: castillo y santuario, faro y sendero azul del cabo, playas y puerto pesquero.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/denia.html b/src/rutas/denia.html
+index e0a1906..9c84dd0 100644
+--- a/src/rutas/denia.html
++++ b/src/rutas/denia.html
+@@ -7,8 +7,8 @@
+   <title>Dénia — Rutitas</title>
+   <meta name="description" content="Ruta de un día en Dénia desde Sueca: castillo de origen islámico, centro histórico, puerto y paseo marítimo.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/gandia.html b/src/rutas/gandia.html
+index c936c9f..d418b78 100644
+--- a/src/rutas/gandia.html
++++ b/src/rutas/gandia.html
+@@ -7,8 +7,8 @@
+   <title>Gandia — Rutitas</title>
+   <meta name="description" content="Ruta de un día en Gandia desde Sueca: Palau Ducal dels Borja, centro histórico, colegiata y playa.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/sagunt.html b/src/rutas/sagunt.html
+index 3c10f7d..f8ab77c 100644
+--- a/src/rutas/sagunt.html
++++ b/src/rutas/sagunt.html
+@@ -7,8 +7,8 @@
+   <title>Sagunt — Rutitas</title>
+   <meta name="description" content="Ruta de un día en Sagunt desde Sueca: castillo y Ciutadella, teatro romano, centro histórico y puerto.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/simat.html b/src/rutas/simat.html
+index 8e2c1fc..bb4eb10 100644
+--- a/src/rutas/simat.html
++++ b/src/rutas/simat.html
+@@ -7,8 +7,8 @@
+   <title>Simat de la Valldigna — Rutitas</title>
+   <meta name="description" content="Ruta «Pet Friendly» de un día en Simat de la Valldigna desde Sueca: Reial Monestir de Santa Maria de la Valldigna, claustro, miradores del valle y restaurantes con terraza.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/valencia-patraix.html b/src/rutas/valencia-patraix.html
+index 62bcb68..dc9afa5 100644
+--- a/src/rutas/valencia-patraix.html
++++ b/src/rutas/valencia-patraix.html
+@@ -7,8 +7,8 @@
+   <title>València: Patraix y Sant Isidre — Rutitas</title>
+   <meta name="description" content="Ruta de media jornada por Patraix y Sant Isidre desde Sueca: barrio histórico, Convent de Jesús, calles poco conocidas y «esmorzar» en Cal Carrero.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/valencia.html b/src/rutas/valencia.html
+index eb1fe3a..a85287e 100644
+--- a/src/rutas/valencia.html
++++ b/src/rutas/valencia.html
+@@ -7,8 +7,8 @@
+   <title>València — Rutitas</title>
+   <meta name="description" content="Ruta de un día en València desde Sueca: Ciutat de les Arts i les Ciències, paseo del Turia y Mercat Central.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/rutas/xativa.html b/src/rutas/xativa.html
+index e960f23..67c8167 100644
+--- a/src/rutas/xativa.html
++++ b/src/rutas/xativa.html
+@@ -7,8 +7,8 @@
+   <title>Xàtiva — Rutitas</title>
+   <meta name="description" content="Ruta de un día en Xàtiva desde Sueca: castillo y castillo menor, casco antiguo, fuentes y museos de la ciudad de los Borja.">
+   <meta name="theme-color" content="#F3EBDA">
+-  <link rel="stylesheet" href="../styles.css?v=20261222-4">
+-  <script src="../main.js?v=20261222-4" defer></script>
++  <link rel="stylesheet" href="../styles.css?v=20261222-5">
++  <script src="../main.js?v=20261222-5" defer></script>
+ </head>
+ <body>
+   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+diff --git a/src/styles.css b/src/styles.css
+index fc0b8d8..2956b40 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -2111,3 +2111,32 @@ a:hover {
+     transition-duration: 0.01ms !important;
+   }
+ }
++
++/* Fichas de bares plegables */
++.tarjeta-esmorzar { align-self: start; }
++.ficha-plegada .esmorzar-desc {
++  display: -webkit-box;
++  -webkit-box-orient: vertical;
++  -webkit-line-clamp: 3;
++  overflow: hidden;
++}
++.ficha-plegada .comer-datos { display: none; }
++.leer-mas {
++  text-align: left;
++  display: block;
++  margin: 0.25rem 0 0.5rem;
++  padding: 0.5rem 0;
++  border: 0;
++  background: none;
++  color: inherit;
++  font: inherit;
++  font-weight: 700;
++  text-decoration: underline;
++  text-underline-offset: 0.2em;
++  cursor: pointer;
++}
++@media print {
++  .ficha-plegada .esmorzar-desc { display: block; }
++  .ficha-plegada .comer-datos { display: block; }
++  .leer-mas { display: none; }
++}

@@ -2111,3 +2111,32 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Fichas de bares plegables */
+.tarjeta-esmorzar { align-self: start; }
+.ficha-plegada .esmorzar-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.ficha-plegada .comer-datos { display: none; }
+.leer-mas {
+  text-align: left;
+  display: block;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+@media print {
+  .ficha-plegada .esmorzar-desc { display: block; }
+  .ficha-plegada .comer-datos { display: block; }
+  .leer-mas { display: none; }
+}
