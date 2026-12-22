@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+Img_own/
+MCP.md
+AGENTS.md
+ContextiIA/
+docs/
