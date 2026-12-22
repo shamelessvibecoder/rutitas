@@ -11,6 +11,7 @@ Autoría: Shameless Vibecoder.
 - `src/esmorzar.html`: explorador con cuatro pestañas. «Bares» reúne 24 fichas curadas con filtros de texto, ámbito, terraza, plaza peatonal, parque infantil a menos de 100 m, Pet Friendly y cremaet. «Visitados» reúne las fichas de los locales con visita propia; empieza con Ca Jessi (valoración propia 4,3/5) y El Bravo (Restaurante Bravo, Daimús, con valoración propia 4,9/5 y tres fotos propias). «Rutas» reúne las trece fichas de los bares en ruta agrupadas por ruta, con el texto de los demás bares de cada ruta y enlace a su página. «Premiados» incluye el mapa oficial de Cacau d'Or, 126 fichas y filtros de búsqueda, premio, año, distancia, ruta y provincia. Los enlaces antiguos `#bares-premiados`, `#seleccion-esmorzar` y `#rutas-esmorzar` siguen funcionando.
 - `ContextoIA/generar_catalogo_premios.py`: genera el panel de premios a partir de `ContextoIA/premios-datos.json` y escribe `ContextoIA/catalogo-premios-fragmento.html`. El fragmento ya está integrado en `src/esmorzar.html`.
 - `src/creditos.html`: autoría y licencia de las imágenes (incluidas las de bocadillos, cremaet, Patraix, Castellón y Anna) y de las paletas de color, además de las fuentes gastronómicas.
+- `src/valorar.html` y `src/valorar-sw.js`: formulario local para PC y Android con los dos cuestionarios de valoración, fotos, guardado en el navegador y exportación en ZIP. No está enlazado desde la navegación del sitio y lleva `noindex`.
 - `src/styles.css`: estilos responsive con temas claro y oscuro, pestañas del explorador, filtros, sellos Pet Friendly, tarjetas de restaurantes y tarjetas de «esmorzar».
 - `src/main.js`: selector de tema, filtros de rutas, filtros de bares curados, filtros de premios, navegación por pestañas con enlaces profundos y calendario de ferias y mercados.
 - `src/assets/img/`: fotografías descargadas de Wikimedia Commons y fotografías propias de Ca Jessi y El Bravo.
@@ -34,6 +35,20 @@ No requiere dependencias ni compilación. Abre `src/index.html` en el navegador 
 ```bash
 python3 -m http.server 8000 --directory src
 ```
+
+## Formulario de valoración
+
+El formulario se publica con el sitio en `https://shamelessvibecoder.github.io/rutitas/valorar.html`. No necesita servidor ni cuenta: los datos y las fotos se guardan en el almacenamiento local del navegador (IndexedDB). El service worker guarda la página en caché para poder abrirla sin cobertura después de la primera visita.
+
+1. Abre la página en el PC o en Android y elige el cuestionario: bar de «esmorzar» o punto de interés.
+2. Rellena los datos de la visita, las 15 preguntas (1 a 5), los comentarios y las fotos. Las fotos se reducen a 1280 px y se guardan como JPEG.
+3. Pulsa «Guardar» para conservar cada valoración en el dispositivo. Se pueden guardar varias y editarlas después.
+4. Al terminar, pulsa «Exportar ZIP». El archivo `rutitas-valoraciones-AAAA-MM-DD.zip` contiene:
+   - `valoraciones.json`: datos completos, respuestas, totales, notas medias y pies de foto.
+   - `valoraciones.csv`: una fila por valoración con las tuplas, listo para abrir en LibreOffice Calc.
+   - `fotos/`: las imágenes reducidas con un nombre estable.
+
+Para cargar las valoraciones en las fichas, hay que llevar el ZIP al ordenador y pasarlo al agente. El formulario no envía datos a ningún servicio externo.
 
 ## Publicación en GitHub Pages
 
