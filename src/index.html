@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Shameless Vibecoder">
   <title>Rutitas — Rutas de escapada desde Sueca, «Pet Friendly»</title>
-  <meta name="description" content="Rutas de escapada «Pet Friendly» desde Sueca por la Comunitat Valenciana: Albufera, Cullera, València, València: Patraix y Sant Isidre, Xàtiva, Anna, Gandia, Sagunt, Castellón, Dénia, Simat de la Valldigna, Bocairent y Chulilla, con restaurantes con terraza por 20 € o menos, bares de «esmorzar» y espacio para ferias y mercados locales.">
+  <meta name="description" content="Trece rutas «Pet Friendly» desde Sueca por la Comunitat Valenciana, con restaurantes con terraza por 20 € o menos, 24 bares de «esmorzar» y 126 fichas premiadas.">
   <meta name="theme-color" content="#F3EBDA">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
@@ -46,7 +46,7 @@
       <div class="contenedor hero-contenido">
         <p class="etiqueta">Guía de escapadas «Pet Friendly»</p>
         <h1 id="titulo-portada">Rutitas: un día de ruta desde Sueca</h1>
-        <p class="entradilla">Empezamos con trece destinos a menos de hora y media en coche desde Sueca, pensados para conocer la zona como locales. Patrimonio, mar, arrozales, ciudades y pueblos, con puntos de interés comprobados en fuentes oficiales. Todas las rutas llevan el sello «Pet Friendly», una selección de restaurantes con terraza a 20 € o menos por persona y bares de «esmorzar». El catálogo sigue abierto: cada año sumaremos entre 10 y 12 rutas nuevas y entraremos en ferias tradicionales, mercados agrícolas y mercados medievales.</p>
+        <p class="entradilla">Trece rutas a menos de hora y media en coche desde Sueca para conocer la zona como local: patrimonio, mar, arrozales, ciudades y pueblos con puntos de interés comprobados. Cada ruta incluye el sello «Pet Friendly», restaurantes con terraza a 20 € o menos por persona y una selección de bares de «esmorzar».</p>
         <ul class="hero-datos" aria-label="Datos de la guía">
           <li><strong>13</strong>rutas publicadas</li>
           <li><strong>10–12</strong>rutas nuevas al año</li>
@@ -55,7 +55,10 @@
           <li><strong>126</strong>fichas de bares premiados</li>
           <li><strong>≤ 1,5 h</strong>en coche desde Sueca</li>
         </ul>
-        <p><a class="boton" href="#rutas">Ver las rutas</a></p>
+        <div class="hero-acciones">
+          <a class="boton" href="#rutas">Ver las rutas</a>
+          <a class="boton boton-secundario" href="esmorzar.html">Explorar «esmorzar»</a>
+        </div>
       </div>
     </section>
 
@@ -79,10 +82,6 @@
             <h3>Sin prisas</h3>
             <p>Cada ruta propone un orden lógico de visitas, con alternativas para comer y enlaces a las fuentes oficiales de horarios y entradas.</p>
           </li>
-          <li class="tarjeta-simple">
-            <h3>Un catálogo que crece</h3>
-            <p>Las trece rutas actuales son el punto de partida. La idea es conocer la comarca y las vecinas como locales: cada año añadiremos entre 10 y 12 rutas de escapada y daremos entrada a ferias tradicionales, mercados agrícolas, mercados medievales y fiestas de temporada.</p>
-          </li>
         </ul>
       </div>
     </section>
@@ -91,7 +90,7 @@
       <div class="contenedor">
         <div class="seccion-cabecera">
           <h2 id="titulo-rutas">Rutas de escapada desde Sueca</h2>
-          <p>Elige por tipo de plan. Todas se pueden completar en un día y regresar a Sueca para cenar. Esta primera tanda reúne trece rutas; el catálogo sigue abierto a pueblos, ciudades, ferias y mercados de la zona. Las rutas de pueblo aparecen también en el filtro Pueblos.</p>
+          <p>Elige por tipo de plan. Todas se pueden completar en un día y regresar a Sueca para cenar. Las rutas de pueblo aparecen también en el filtro Pueblos. El catálogo sigue abierto: cada año se añadirán entre 10 y 12 rutas nuevas y entrarán ferias tradicionales, mercados agrícolas y mercados medievales.</p>
         </div>
 
         <div class="filtros" role="group" aria-label="Filtrar rutas por tipo">
@@ -106,6 +105,24 @@
         <p class="filtros-estado" id="filtros-estado" role="status" aria-live="polite">Mostrando 13 rutas.</p>
 
         <ul class="rejilla-rutas" aria-label="Listado de rutas">
+          <li>
+            <article class="tarjeta-ruta" data-category="mar">
+              <figure>
+                <img src="assets/img/cullera-castell.jpg" alt="Castillo de Cullera sobre la montaña con vistas a la bahía" loading="lazy">
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <div class="tarjeta-meta">
+                  <span class="insignia insignia-tipo">Mar</span>
+                  <span class="insignia insignia-pet">«Pet Friendly»</span>
+                  <span class="insignia">15 min</span>
+                </div>
+                <h3><a href="rutas/cullera.html">Cullera</a></h3>
+                <p>Castillo y santuario, faro entre acantilados y las playas del litoral cullerense.</p>
+                <a class="enlace-ruta" href="rutas/cullera.html">Ver ruta de Cullera</a>
+              </div>
+            </article>
+          </li>
+
           <li>
             <article class="tarjeta-ruta" data-category="naturaleza">
               <figure>
@@ -125,19 +142,37 @@
           </li>
 
           <li>
-            <article class="tarjeta-ruta" data-category="mar">
+            <article class="tarjeta-ruta" data-category="ciudad patrimonio">
               <figure>
-                <img src="assets/img/cullera-castell.jpg" alt="Castillo de Cullera sobre la montaña con vistas a la bahía" loading="lazy">
+                <img src="assets/img/valencia-patraix-plaza.jpg" alt="Plaza de Patraix con sus casas y la iglesia del Sagrado Corazón al fondo" loading="lazy">
               </figure>
               <div class="tarjeta-cuerpo">
                 <div class="tarjeta-meta">
-                  <span class="insignia insignia-tipo">Mar</span>
+                  <span class="insignia insignia-tipo">Ciudad</span>
                   <span class="insignia insignia-pet">«Pet Friendly»</span>
-                  <span class="insignia">15 min</span>
+                  <span class="insignia">30 min</span>
                 </div>
-                <h3><a href="rutas/cullera.html">Cullera</a></h3>
-                <p>Castillo y santuario, faro entre acantilados y las playas del litoral cullerense.</p>
-                <a class="enlace-ruta" href="rutas/cullera.html">Ver ruta de Cullera</a>
+                <h3><a href="rutas/valencia-patraix.html">València: Patraix y Sant Isidre</a></h3>
+                <p>Barrio histórico, Convent de Jesús, calles poco conocidas y «esmorzar» en Cal Carrero.</p>
+                <a class="enlace-ruta" href="rutas/valencia-patraix.html">Ver ruta de València: Patraix y Sant Isidre</a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="tarjeta-ruta" data-category="patrimonio pueblos">
+              <figure>
+                <img src="assets/img/simat-aereo.jpg" alt="Vista aérea del Reial Monestir de Santa Maria de la Valldigna en Simat" loading="lazy">
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <div class="tarjeta-meta">
+                  <span class="insignia insignia-tipo">Patrimonio</span>
+                  <span class="insignia insignia-pet">«Pet Friendly»</span>
+                  <span class="insignia">30 min</span>
+                </div>
+                <h3><a href="rutas/simat.html">Simat de la Valldigna</a></h3>
+                <p>Reial Monestir de Santa Maria de la Valldigna, claustro cisterciense y miradores sobre el valle.</p>
+                <a class="enlace-ruta" href="rutas/simat.html">Ver ruta de Simat</a>
               </div>
             </article>
           </li>
@@ -161,19 +196,19 @@
           </li>
 
           <li>
-            <article class="tarjeta-ruta" data-category="ciudad patrimonio">
+            <article class="tarjeta-ruta" data-category="patrimonio">
               <figure>
-                <img src="assets/img/valencia-patraix-plaza.jpg" alt="Plaza de Patraix con sus casas y la iglesia del Sagrado Corazón al fondo" loading="lazy">
+                <img src="assets/img/gandia-palau.jpg" alt="Fachada del Palau Ducal dels Borja de Gandia" loading="lazy">
               </figure>
               <div class="tarjeta-cuerpo">
                 <div class="tarjeta-meta">
-                  <span class="insignia insignia-tipo">Ciudad</span>
+                  <span class="insignia insignia-tipo">Patrimonio</span>
                   <span class="insignia insignia-pet">«Pet Friendly»</span>
-                  <span class="insignia">30 min</span>
+                  <span class="insignia">35 min</span>
                 </div>
-                <h3><a href="rutas/valencia-patraix.html">València: Patraix y Sant Isidre</a></h3>
-                <p>Barrio histórico, Convent de Jesús, calles poco conocidas y «esmorzar» en Cal Carrero.</p>
-                <a class="enlace-ruta" href="rutas/valencia-patraix.html">Ver ruta de València: Patraix y Sant Isidre</a>
+                <h3><a href="rutas/gandia.html">Gandia</a></h3>
+                <p>El Palau Ducal dels Borja, la escalera y la galería dorada, y el centro histórico de la ciudad.</p>
+                <a class="enlace-ruta" href="rutas/gandia.html">Ver ruta de Gandia</a>
               </div>
             </article>
           </li>
@@ -217,24 +252,6 @@
           <li>
             <article class="tarjeta-ruta" data-category="patrimonio">
               <figure>
-                <img src="assets/img/gandia-palau.jpg" alt="Fachada del Palau Ducal dels Borja de Gandia" loading="lazy">
-              </figure>
-              <div class="tarjeta-cuerpo">
-                <div class="tarjeta-meta">
-                  <span class="insignia insignia-tipo">Patrimonio</span>
-                  <span class="insignia insignia-pet">«Pet Friendly»</span>
-                  <span class="insignia">35 min</span>
-                </div>
-                <h3><a href="rutas/gandia.html">Gandia</a></h3>
-                <p>El Palau Ducal dels Borja, la escalera y la galería dorada, y el centro histórico de la ciudad.</p>
-                <a class="enlace-ruta" href="rutas/gandia.html">Ver ruta de Gandia</a>
-              </div>
-            </article>
-          </li>
-
-          <li>
-            <article class="tarjeta-ruta" data-category="patrimonio">
-              <figure>
                 <img src="assets/img/sagunt-castell.jpg" alt="Castillo de Sagunt con sus murallas sobre la colina" loading="lazy">
               </figure>
               <div class="tarjeta-cuerpo">
@@ -264,24 +281,6 @@
                 <h3><a href="rutas/denia.html">Dénia</a></h3>
                 <p>El castillo de origen islámico, el puerto y el paseo por el centro marítimo de la Marina Alta.</p>
                 <a class="enlace-ruta" href="rutas/denia.html">Ver ruta de Dénia</a>
-              </div>
-            </article>
-          </li>
-
-          <li>
-            <article class="tarjeta-ruta" data-category="patrimonio pueblos">
-              <figure>
-                <img src="assets/img/simat-aereo.jpg" alt="Vista aérea del Reial Monestir de Santa Maria de la Valldigna en Simat" loading="lazy">
-              </figure>
-              <div class="tarjeta-cuerpo">
-                <div class="tarjeta-meta">
-                  <span class="insignia insignia-tipo">Patrimonio</span>
-                  <span class="insignia insignia-pet">«Pet Friendly»</span>
-                  <span class="insignia">30 min</span>
-                </div>
-                <h3><a href="rutas/simat.html">Simat de la Valldigna</a></h3>
-                <p>Reial Monestir de Santa Maria de la Valldigna, claustro cisterciense y miradores sobre el valle.</p>
-                <a class="enlace-ruta" href="rutas/simat.html">Ver ruta de Simat</a>
               </div>
             </article>
           </li>
@@ -343,79 +342,55 @@
       </div>
     </section>
 
-    <section class="seccion" id="lugares" aria-labelledby="titulo-lugares">
+    <section class="seccion" id="esmorzar" aria-labelledby="titulo-esmorzar">
       <div class="contenedor">
         <div class="seccion-cabecera">
-          <h2 id="titulo-lugares">Lugares y bares de «esmorzar»</h2>
-          <p>Cinco paradas para «esmorzar» fuera de las rutas publicadas. La distancia y el tiempo se miden desde el centro de Sueca y aparecen siempre en la cabecera de cada ficha. Si un trayecto supera los 90 minutos, la insignia se muestra en rojo.</p>
+          <p class="etiqueta">Guía de «esmorzar»</p>
+          <h2 id="titulo-esmorzar">«Esmorzar» valenciano: 24 bares y 126 premios</h2>
+          <p>La guía propia de «esmorzar» reúne 24 bares comprobados: 13 en las rutas publicadas y 11 fuera de ruta. Tiene filtros por terraza, plaza peatonal, parque infantil, pet friendly y cremaet, 126 fichas premiadas con Cacau d'Or y mejor cremaet tradicional, y una pestaña de visitados con notas propias.</p>
         </div>
-        <ul class="rejilla-tres">
-          <li class="tarjeta-simple tarjeta-lugar">
-            <p class="lugar-meta"><span class="insignia insignia-distancia">18 min · 23 km desde Sueca</span></p>
-            <h3>Foc i Brasa</h3>
-            <p class="lugar-zona">Silla · Av. País Valencià, 118</p>
-            <p>Bar de «esmorzar» con carnes y embutidos a la brasa, tortillas, pimientos y alioli casero. El pan es de horno de leña y el local tiene terraza. En Google aparece como Asador Foc &amp; Brasa David'u. Abre de lunes a sábado de 7:30 a 16:00; cierra los domingos.</p>
-            <p class="lugar-enlaces"><a href="https://restaurantes-cerca-de-mi.es/f/asador-foc-brasa-david-u-199711/" rel="noopener noreferrer">Restaurantes cerca de mí (reseñas y precio)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Asador+Foc+i+Brasa+Av+Pa%C3%ADs+Valenci%C3%A0+118+Silla" rel="noopener noreferrer">Google Maps</a></p>
-          </li>
-          <li class="tarjeta-simple tarjeta-lugar">
-            <p class="lugar-meta"><span class="insignia insignia-distancia">68 min · 96 km desde Sueca</span><span class="insignia insignia-premio">Premio Cacau d'Or 2021</span></p>
-            <h3>Ca Mario</h3>
-            <p class="lugar-zona">Alfondeguilla · Plaça de l'Ajuntament, 2B</p>
-            <p>Bar de «esmorzar» en el centro de Alfondeguilla, entre la iglesia y el ayuntamiento. Ganó el premio Cacau d'Or 2021 y prepara bocadillos, pisto, morcilla y cremaet; tiene una pequeña terraza en la calle. Sirve de martes a sábado por la mañana y cierra lunes y domingo.</p>
-            <p class="lugar-enlaces"><a href="https://www.castelloninformacion.com/castellon-alfondeguilla-esmorzar-ca-mario-premios-cacau-dor/" rel="noopener noreferrer">Castellón Información (premio Cacau d'Or 2021)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ca+Mario+Pla%C3%A7a+de+l%27Ajuntament+2B+Alfondeguilla" rel="noopener noreferrer">Google Maps</a></p>
-          </li>
-          <li class="tarjeta-simple tarjeta-lugar">
-            <p class="lugar-meta"><span class="insignia insignia-distancia">68 min · 96 km desde Sueca</span><span class="insignia insignia-premio">Premio Cacau d'Or 2022</span><span class="insignia insignia-premio">Mejor cremaet tradicional 2026</span></p>
-            <h3>Les Cholines</h3>
-            <p class="lugar-zona">Alfondeguilla · Plaça de Castro, 1</p>
-            <p>Bar de «esmorzar» regentado por las hermanas Tere y Belinda Bou. Ganó el Premio Cacau d'Or 2022 y el premio al mejor cremaet tradicional del mundo en el Concurso Internacional de Cremaets de Xeraco de 2026. Prepara callos, manitas, cacahuetes y olivas, y un perolet con miel de la Serra d'Espadà. Abre a las 7:00 y sirve «esmorzar» desde las 9:00.</p>
-            <p class="lugar-enlaces"><a href="https://noticiascv.com/10-locales-de-alicante-castellon-y-valencia-nuevos-templos-de-lesmorzar-valencia-en-los-premis-cacau-dor-2022/" rel="noopener noreferrer">NoticiasCV (Cacau d'Or 2022)</a> · <a href="https://www.elperiodic.com/cremaet-valenciano-tiene-nuevos-reyes-mundiales-cholines-grullas-hacen-historia-xeraco_1071613" rel="noopener noreferrer">El Periódic (mejor cremaet 2026)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Les+Cholines+Pla%C3%A7a+Castro+1+Alfondeguilla" rel="noopener noreferrer">Google Maps</a></p>
-          </li>
-          <li class="tarjeta-simple tarjeta-lugar">
-            <p class="lugar-meta"><span class="insignia insignia-distancia">20 min · 24 km desde Sueca</span></p>
-            <h3>El Racó de Lucky</h3>
-            <p class="lugar-zona">Beniparrell · Carrer Nou, 23</p>
-            <p>Restaurante de Beniparrell con «esmorzar», menús y carnes a la brasa. Las reseñas citan los bocadillos, la parrilla y el aparcamiento. Abre de lunes a viernes de 7:00 a 16:00 y el sábado por la mañana; cierra los domingos.</p>
-            <p class="lugar-enlaces"><a href="https://rutaculinaria.com/restaurante-en-beniparrell-restaurante-el-raco-de-lucky-7095" rel="noopener noreferrer">Ruta Culinaria (horario y reseñas)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Rac%C3%B3+de+Lucky+Carrer+Nou+23+Beniparrell" rel="noopener noreferrer">Google Maps</a></p>
-          </li>
-          <li class="tarjeta-simple tarjeta-lugar">
-            <p class="lugar-meta"><span class="insignia insignia-distancia">27 min · 35 km desde Sueca</span><span class="insignia insignia-premio">Premio Especial Cacau d'Or 2025</span></p>
-            <h3>Casa La Curra</h3>
-            <p class="lugar-zona">Torrent · Camí del Mas del Jutge, 79</p>
-            <p>Casa de 1870 en las afueras de Torrent, conocida por el «esmorzar» popular a la brasa y los arroces de leña. El pan se hace en su horno y el local tiene terraza. En 2025 recibió el Premio Especial Cacau d'Or por más de 150 años sirviendo «esmorzar». Abre de martes a domingo; cierra los lunes.</p>
-            <p class="lugar-enlaces"><a href="https://www.lacurra.es/" rel="noopener noreferrer">Casa La Curra (web oficial)</a> · <a href="https://valenciaplaza.com/guiahedonista/restaurante-de-la-semana-en-valencia/casa-la-curra-torrent" rel="noopener noreferrer">Valencia Plaza (premio e historia)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Casa+La+Curra+Cam%C3%AD+del+Mas+del+Jutge+79+Torrent" rel="noopener noreferrer">Google Maps</a></p>
-          </li>
-        </ul>
-      </div>
-    </section>
 
-    <section class="seccion" aria-labelledby="titulo-consejos">
-      <div class="contenedor">
-        <div class="seccion-cabecera">
-          <h2 id="titulo-consejos">Antes de salir</h2>
-        </div>
-        <ul class="rejilla-tres">
-          <li class="tarjeta-simple">
-            <h3>Comprueba horarios</h3>
-            <p>Los castillos, museos y palacios cambian de horario según la temporada. En cada ruta tienes el enlace a la fuente oficial para confirmar antes de ir.</p>
+        <ul class="rejilla-dos" aria-label="Bares visitados">
+          <li class="tarjeta-simple tarjeta-lugar tarjeta-visitado">
+            <p class="lugar-meta"><span class="insignia insignia-visitado">Visitado</span><span class="insignia insignia-valoracion-propia">Valoración propia · 4,7/5</span></p>
+            <h3>Ca Jessi</h3>
+            <p class="lugar-zona">Polinyà de Xúquer · Av. Pío XII</p>
+            <p>Bar de «esmorzar» a 8 min de Sueca, con terraza en la acera y cremaet. La carta fotografiada el 22 de diciembre de 2026 incluye bocadillos de 8 a 9,50 € y pan sin gluten por 1 € más.</p>
+            <p class="lugar-enlaces"><a href="esmorzar.html#visitados">Ver en Visitados</a> · <a href="esmorzar.html#ficha-ca-jessi">Ficha completa</a></p>
           </li>
-          <li class="tarjeta-simple">
-            <h3>Elige la hora</h3>
-            <p>En verano conviene reservar las horas centrales para interiores o sombra. La Albufera y el faro de Cullera ganan con el atardecer.</p>
-          </li>
-          <li class="tarjeta-simple">
-            <h3>Muévete con cuidado</h3>
-            <p>En el parque natural de l'Albufera respeta los caminos y las zonas de reserva de aves. En los cascos históricos, aparca fuera de las zonas peatonales.</p>
+          <li class="tarjeta-simple tarjeta-lugar tarjeta-visitado">
+            <p class="lugar-meta"><span class="insignia insignia-visitado">Visitado</span></p>
+            <h3>El Bravo</h3>
+            <p class="lugar-zona">Daimús · Restaurante Bravo · Carrer Crist Rei, 24</p>
+            <p>Restaurante y bar de «esmorzar» con terraza exterior, comedor amplio y cremaet. La valoración media de Google es 4,5/5 con 702 reseñas; el gasto más frecuente va de 10 a 20 € por persona.</p>
+            <p class="lugar-enlaces"><a href="esmorzar.html#visitados">Ver en Visitados</a> · <a href="esmorzar.html#ficha-restaurante-bravo">Ficha completa</a></p>
           </li>
         </ul>
+
+        <ul class="rejilla-tres">
+          <li class="tarjeta-simple">
+            <h3>Bocadillos de la tierra</h3>
+            <p>Chivito, brascada, figatells, sepia o longaniza son algunos de los rellenos habituales. La ficha de cada bar indica qué se sirve y cuánto cuesta.</p>
+          </li>
+          <li class="tarjeta-simple">
+            <h3>Cremaet al terminar</h3>
+            <p>El café con ron, canela y piel de limón cierra el «esmorzar» en muchos bares. En las fichas marcamos cuáles lo tienen confirmado y cuáles solo ofrecen café.</p>
+          </li>
+          <li class="tarjeta-simple">
+            <h3>Filtros para elegir</h3>
+            <p>Combina terraza, plaza peatonal, parque infantil a menos de 100 m, pet friendly y cremaet. Separa los bares en ruta de los que quedan fuera y consulta las 126 fichas premiadas por premio, año, distancia y provincia.</p>
+          </li>
+        </ul>
+        <p class="acciones-seccion"><a class="boton" href="esmorzar.html">Explorar los 24 bares</a> <a class="boton boton-secundario" href="esmorzar.html#visitados">Ver visitados</a> <a class="boton boton-secundario" href="esmorzar.html#premiados">Ver premiados</a></p>
       </div>
     </section>
 
     <section class="seccion fondo-suave" id="pet-friendly" aria-labelledby="titulo-pet">
       <div class="contenedor">
         <div class="seccion-cabecera">
-          <h2 id="titulo-pet">«Pet Friendly» y terrazas a buen precio</h2>
-          <p>Las trece rutas llevan el sello «Pet Friendly» porque se pueden recorrer al aire libre con tu perro. En cada ruta hay una sección «Con tu perro» y una lista de restaurantes con terraza por 20 € o menos por persona.</p>
+          <p class="etiqueta">Viajar con perro</p>
+          <h2 id="titulo-pet">«Pet Friendly» y consejos antes de salir</h2>
+          <p>Las trece rutas llevan el sello «Pet Friendly» porque se pueden recorrer al aire libre con tu perro. En cada ruta hay una sección «Con tu perro», una lista de restaurantes con terraza por 20 € o menos por persona y enlaces a las fuentes oficiales.</p>
         </div>
         <ul class="rejilla-tres">
           <li class="tarjeta-simple">
@@ -430,39 +405,19 @@
             <h3>Perros en restaurantes</h3>
             <p>Cuando una fuente confirma que el local admite perros lo indicamos; en el resto, llama antes de reservar. Lleva correa, agua y respeta las zonas donde no pueden entrar.</p>
           </li>
+          <li class="tarjeta-simple">
+            <h3>Horarios y ritmo</h3>
+            <p>Los castillos, museos y palacios cambian de horario según la temporada; confirma en la fuente oficial de cada ruta. En verano reserva las horas centrales para interiores o sombra. En l'Albufera respeta caminos y zonas de reserva de aves; en los cascos históricos, aparca fuera de las zonas peatonales.</p>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section class="seccion" id="esmorzar" aria-labelledby="titulo-esmorzar">
-      <div class="contenedor">
-        <div class="seccion-cabecera">
-          <h2 id="titulo-esmorzar">«Esmorzar» valenciano en cada ruta</h2>
-          <p>Cada ruta incluye una sección con bares donde sirven «esmorzar» valenciano: bocadillo, bebida y café o cremaet, con precios orientativos y enlaces a reseñas. También hemos reunido una selección de locales que tienen terraza, plaza peatonal o parque infantil a menos de 100 m y cremaet confirmado.</p>
-        </div>
-        <ul class="rejilla-tres">
-          <li class="tarjeta-simple">
-            <h3>Bocadillos de la tierra</h3>
-            <p>Chivito, brascada, figatells, sepia o longaniza son algunos de los rellenos habituales. La lista de cada ruta indica qué se sirve y cuánto cuesta.</p>
-          </li>
-          <li class="tarjeta-simple">
-            <h3>Cremaet al terminar</h3>
-            <p>El café con ron, canela y piel de limón cierra el «esmorzar» en muchos bares. En las fichas marcamos cuáles lo tienen confirmado y cuáles solo ofrecen café.</p>
-          </li>
-          <li class="tarjeta-simple">
-            <h3>Terraza, plaza o cremaet</h3>
-            <p>La guía de «esmorzar» reúne bares en las trece rutas y en municipios sin ruta, con filtros por terraza, plaza peatonal, parque infantil a menos de 100 m, pet friendly y cremaet. Incluye 126 fichas premiadas con Cacau d'Or y mejor cremaet tradicional.</p>
-          </li>
-        </ul>
-        <p><a class="boton" href="esmorzar.html">Ver la selección de «esmorzar»</a></p>
-      </div>
-    </section>
-
-    <section class="seccion fondo-suave" id="fuentes" aria-labelledby="titulo-fuentes">
+    <section class="seccion" id="fuentes" aria-labelledby="titulo-fuentes">
       <div class="contenedor">
         <div class="seccion-cabecera">
           <h2 id="titulo-fuentes">Fuentes consultadas</h2>
-          <p>La información de cada ruta sale de organismos públicos y webs municipales. Las imágenes proceden de Wikimedia Commons con licencias libres.</p>
+          <p>La información de cada ruta sale de organismos públicos y webs municipales. Las imágenes de las rutas proceden de Wikimedia Commons con licencias libres; las fotos propias de Ca Jessi figuran en la página de créditos.</p>
         </div>
         <ul class="lista-fuentes">
           <li><a href="https://www.comunitatvalenciana.com/es" rel="noopener noreferrer">Comunitat Valenciana — Turisme</a>, portal oficial de la Generalitat Valenciana.</li>
@@ -516,7 +471,7 @@
           </ul>
         </div>
       </div>
-      <p class="footer-legal">Tiempos de coche orientativos calculados desde el centro de Sueca sobre la red viaria. Las fotografías pertenecen a sus autores y se usan con licencias libres; consulta la página de créditos. Fecha de la última revisión de contenidos: 20 de diciembre de 2026.</p>
+      <p class="footer-legal">Tiempos de coche orientativos calculados desde el centro de Sueca sobre la red viaria. Las fotografías pertenecen a sus autores y se usan con licencias libres; consulta la página de créditos. Fecha de la última revisión de contenidos: 22 de diciembre de 2026.</p>
     </div>
   </footer>
 </body>
