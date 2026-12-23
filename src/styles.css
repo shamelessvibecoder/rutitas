@@ -1082,6 +1082,10 @@ a:hover {
   box-shadow: var(--sombra);
 }
 
+.tarjeta-comer[hidden] {
+  display: none;
+}
+
 .comer-cabecera {
   display: flex;
   flex-wrap: wrap;
