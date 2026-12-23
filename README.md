@@ -9,9 +9,9 @@ Autoría: Shameless Vibecoder.
 - `src/index.html`: portada con el listado de trece rutas ordenado por tiempo de viaje desde Sueca, filtros por tipo (incluido Pueblos), sello Pet Friendly, criterios de terrazas, calendario interactivo de ferias y mercados de 2027, una sección de «esmorzar» con los bares visitados y acceso al explorador, consejos antes de salir y fuentes.
 - `src/rutas/*.html`: trece rutas (Albufera y El Palmar, Cullera, València, València: Patraix y Sant Isidre, Xàtiva, Anna y el palacio de los Condes de Cervellón, Gandia, Sagunt, Dénia, Simat de la Valldigna, Bocairent, Chulilla y Castellón). Cada una incluye puntos de interés con fotografía, sección «Con tu perro», restaurantes con terraza por 20 € o menos por persona y una sección Bares para «esmorzar» y cremaet con precios orientativos, fuentes y enlaces a Google Maps.
 - `src/esmorzar.html`: explorador con cuatro pestañas. «Bares» reúne 24 fichas curadas con filtros de texto, ámbito, terraza, plaza peatonal, parque infantil a menos de 100 m, Pet Friendly y cremaet. «Visitados» reúne las fichas de los locales con visita propia; empieza con Ca Jessi (valoración propia 4,3/5) y El Bravo (Restaurante Bravo, Daimús, con valoración propia 4,9/5 y tres fotos propias). «Rutas» reúne las trece fichas de los bares en ruta agrupadas por ruta, con el texto de los demás bares de cada ruta y enlace a su página. «Premiados» incluye el mapa oficial de Cacau d'Or, 126 fichas y filtros de búsqueda, premio, año, distancia, ruta y provincia. Los enlaces antiguos `#bares-premiados`, `#seleccion-esmorzar` y `#rutas-esmorzar` siguen funcionando.
+- `src/bares/ca-jessi.html` y `src/bares/el-bravo.html`: fichas detalladas de los bares visitados. Las tarjetas de `src/esmorzar.html` muestran dos fotos cuadradas y el enlace «Leer más» lleva a estas páginas, donde todas las fotos se ven en formato 1:1 y se amplían en la misma página al pulsarlas.
 - `ContextoIA/generar_catalogo_premios.py`: genera el panel de premios a partir de `ContextoIA/premios-datos.json` y escribe `ContextoIA/catalogo-premios-fragmento.html`. El fragmento ya está integrado en `src/esmorzar.html`.
 - `src/creditos.html`: autoría y licencia de las imágenes (incluidas las de bocadillos, cremaet, Patraix, Castellón y Anna) y de las paletas de color, además de las fuentes gastronómicas.
-- `src/valorar.html` y `src/valorar-sw.js`: formulario local para PC y Android con los dos cuestionarios de valoración, fotos, guardado en el navegador y exportación en ZIP. No está enlazado desde la navegación del sitio y lleva `noindex`.
 - `src/styles.css`: estilos responsive con temas claro y oscuro, pestañas del explorador, filtros, sellos Pet Friendly, tarjetas de restaurantes y tarjetas de «esmorzar».
 - `src/main.js`: selector de tema, filtros de rutas, filtros de bares curados, filtros de premios, navegación por pestañas con enlaces profundos y calendario de ferias y mercados.
 - `src/assets/img/`: fotografías descargadas de Wikimedia Commons y fotografías propias de Ca Jessi y El Bravo.
@@ -36,20 +36,6 @@ No requiere dependencias ni compilación. Abre `src/index.html` en el navegador 
 python3 -m http.server 8000 --directory src
 ```
 
-## Formulario de valoración
-
-El formulario se publica con el sitio en `https://shamelessvibecoder.github.io/rutitas/valorar.html`. No necesita servidor ni cuenta: los datos y las fotos se guardan en el almacenamiento local del navegador (IndexedDB). El service worker guarda la página en caché para poder abrirla sin cobertura después de la primera visita.
-
-1. Abre la página en el PC o en Android y elige el cuestionario: bar de «esmorzar» o punto de interés.
-2. Rellena los datos de la visita, las 15 preguntas (1 a 5), los comentarios y las fotos. Las fotos se reducen a 1280 px y se guardan como JPEG.
-3. Pulsa «Guardar» para conservar cada valoración en el dispositivo. Se pueden guardar varias y editarlas después.
-4. Al terminar, pulsa «Exportar ZIP». El archivo `rutitas-valoraciones-AAAA-MM-DD.zip` contiene:
-   - `valoraciones.json`: datos completos, respuestas, totales, notas medias y pies de foto.
-   - `valoraciones.csv`: una fila por valoración con las tuplas, listo para abrir en LibreOffice Calc.
-   - `fotos/`: las imágenes reducidas con un nombre estable.
-
-Para cargar las valoraciones en las fichas, hay que llevar el ZIP al ordenador y pasarlo al agente. El formulario no envía datos a ningún servicio externo.
-
 ## Publicación en GitHub Pages
 
 1. Sube el proyecto a un repositorio de GitHub con la rama principal llamada `main`.
@@ -64,7 +50,8 @@ Para cargar las valoraciones en las fichas, hay que llevar el ZIP al ordenador y
 - Las imágenes nuevas deben proceder de Wikimedia Commons o de una fuente con licencia libre y añadirse a `src/creditos.html`.
 - Las rutas de pueblo llevan varias categorías separadas por espacios en `data-category` (por ejemplo, `patrimonio pueblos`) para que funcionen con el filtro Pueblos.
 - Los precios de restaurantes y la admisión de perros son orientativos: proceden de TheFork, guías y reseñas, y deben confirmarse con el local. No se incluyen restaurantes cuyo precio medio o menú supere los 20 € por persona.
-- Los precios de «esmorzar» salen de cartas, guías y reseñas enlazadas en cada tarjeta. En el explorador de `src/esmorzar.html` las fichas de bares no llevan fotos de apoyo, salvo las cuatro fotografías propias de Ca Jessi y las tres de El Bravo; las fotos reales del resto de locales se consultan en el enlace a Google Maps. La pestaña «Bares» incluye un local por cada una de las trece rutas y once locales fuera de ruta; cada ficha indica qué servicios están confirmados y cuáles quedan por verificar.
+- Los precios de «esmorzar» salen de cartas, guías y reseñas enlazadas en cada tarjeta. En el explorador de `src/esmorzar.html` las fichas de bares no llevan fotos de apoyo, salvo las cuatro fotografías propias de Ca Jessi y las tres de El Bravo; las fotos reales del resto de locales se consultan en el enlace a Google Maps. Las tarjetas con ficha detallada muestran dos fotos cuadradas y ocultan los datos largos; el enlace «Leer más» abre su archivo en `src/bares/`, con todas las fotos en 1:1 y un visor a tamaño completo. La pestaña «Bares» incluye un local por cada una de las trece rutas y once locales fuera de ruta; cada ficha indica qué servicios están confirmados y cuáles quedan por verificar.
+- El formulario de valoración ya no se publica en Rutitas: los visitantes podrían alterar sus respuestas. Vive en el repositorio privado `rutitas-valorar`, con Cloudflare Access delante, y su exportación ZIP se sube a la carpeta `valoraciones/` de ese repositorio.
 - La pestaña «Premiados» se regenera con `python3 ContextoIA/generar_catalogo_premios.py`. Después hay que copiar el contenido de `ContextoIA/catalogo-premios-fragmento.html` en el panel `id="premiados"` de `src/esmorzar.html`, sin perder el ancla `id="bares-premiados"`. Los años de premio solo se asignan cuando constan en una fuente; el resto queda como «Sin año publicado».
 - Las tarjetas de «esmorzar» incluyen la valoración media y el número de reseñas de Google cuando hay una fuente enlazada. Esos datos cambian con el tiempo: conviene revisarlos antes de publicar cambios.
 - Los puntos de interés de cada ruta siguen el orden mañana, mediodía y tarde que marca el itinerario. Si se reordena una etapa, hay que actualizar también el número de parada y el texto del itinerario.

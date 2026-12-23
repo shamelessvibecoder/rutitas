@@ -1043,6 +1043,7 @@
   var controles = [];
 
   Array.prototype.forEach.call(fichas, function (ficha, i) {
+    if (ficha.hasAttribute("data-ficha-detalle")) return;
     var datos = ficha.querySelector(".comer-datos");
     if (!datos) return;
     datos.id = datos.id || "datos-bar-" + i;
@@ -1074,4 +1075,102 @@
   }
   window.addEventListener("hashchange", abrirEnlazada);
   abrirEnlazada();
+})();
+
+/* Galería de las fichas detalladas: las fotos se amplían en la misma página */
+(function () {
+  "use strict";
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll(".galeria-ficha a[data-lightbox]"));
+  if (!enlaces.length) return;
+
+  var visor = document.createElement("dialog");
+  visor.className = "visor-fotos";
+  visor.setAttribute("aria-label", "Fotografía ampliada");
+
+  var barra = document.createElement("div");
+  barra.className = "visor-fotos-barra";
+
+  var contador = document.createElement("span");
+  contador.className = "visor-fotos-contador";
+  contador.setAttribute("aria-live", "polite");
+
+  var cerrar = document.createElement("button");
+  cerrar.type = "button";
+  cerrar.className = "visor-fotos-cerrar";
+  cerrar.setAttribute("aria-label", "Cerrar fotografía ampliada");
+  cerrar.textContent = "Cerrar";
+  cerrar.addEventListener("click", function () { visor.close(); });
+
+  barra.appendChild(contador);
+  barra.appendChild(cerrar);
+
+  var imagen = document.createElement("img");
+  imagen.className = "visor-fotos-imagen";
+  imagen.alt = "";
+
+  var pie = document.createElement("p");
+  pie.className = "visor-fotos-pie";
+
+  var navegacion = document.createElement("div");
+  navegacion.className = "visor-fotos-navegacion";
+
+  var anterior = document.createElement("button");
+  anterior.type = "button";
+  anterior.className = "boton boton-secundario";
+  anterior.textContent = "Anterior";
+
+  var siguiente = document.createElement("button");
+  siguiente.type = "button";
+  siguiente.className = "boton boton-secundario";
+  siguiente.textContent = "Siguiente";
+
+  navegacion.appendChild(anterior);
+  navegacion.appendChild(siguiente);
+
+  visor.appendChild(barra);
+  visor.appendChild(imagen);
+  visor.appendChild(pie);
+  visor.appendChild(navegacion);
+  document.body.appendChild(visor);
+
+  var actual = 0;
+
+  function mostrar(indice) {
+    actual = (indice + enlaces.length) % enlaces.length;
+    var enlace = enlaces[actual];
+    var miniatura = enlace.querySelector("img");
+    imagen.src = enlace.getAttribute("href");
+    imagen.alt = miniatura ? miniatura.alt : "";
+    pie.textContent = enlace.getAttribute("data-pie") || (miniatura ? miniatura.alt : "");
+    contador.textContent = enlaces.length > 1 ? (actual + 1) + " / " + enlaces.length : "";
+    navegacion.hidden = enlaces.length < 2;
+  }
+
+  enlaces.forEach(function (enlace, indice) {
+    enlace.addEventListener("click", function (evento) {
+      if (typeof visor.showModal !== "function") return;
+      if (evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      evento.preventDefault();
+      mostrar(indice);
+      visor.showModal();
+      cerrar.focus();
+    });
+  });
+
+  anterior.addEventListener("click", function () { mostrar(actual - 1); });
+  siguiente.addEventListener("click", function () { mostrar(actual + 1); });
+
+  visor.addEventListener("click", function (evento) {
+    if (evento.target === visor) visor.close();
+  });
+
+  visor.addEventListener("keydown", function (evento) {
+    if (evento.key === "ArrowLeft") {
+      evento.preventDefault();
+      mostrar(actual - 1);
+    } else if (evento.key === "ArrowRight") {
+      evento.preventDefault();
+      mostrar(actual + 1);
+    }
+  });
 })();

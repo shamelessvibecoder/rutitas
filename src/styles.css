@@ -1203,7 +1203,7 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .esmorzar-fotos figure {
@@ -1211,39 +1211,12 @@ a:hover {
 }
 
 .esmorzar-fotos img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border: 1px solid var(--border);
   border-radius: calc(var(--radio) - 0.2rem);
-}
-
-.esmorzar-fotos figcaption {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-  line-height: 1.35;
-}
-
-.esmorzar-fotos .foto-arriba img {
-  object-position: center 25%;
-}
-
-.esmorzar-fotos a {
-  display: block;
-}
-
-.esmorzar-fotos .foto-ancha {
-  grid-column: 1 / -1;
-}
-
-.esmorzar-fotos .foto-ancha img {
-  aspect-ratio: 16 / 9;
-}
-
-.esmorzar-fotos .foto-menu img {
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
   background: var(--bg-soft);
 }
 
@@ -2139,4 +2112,191 @@ a:hover {
   .ficha-plegada .esmorzar-desc { display: block; }
   .ficha-plegada .comer-datos { display: block; }
   .leer-mas { display: none; }
+}
+
+/* Tarjetas con ficha detallada y galería de fotos 1:1 */
+.tarjeta-esmorzar[data-ficha-detalle] .esmorzar-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.tarjeta-esmorzar[data-ficha-detalle] .comer-datos {
+  display: none;
+}
+
+.ficha-detalle-enlace {
+  margin: 0.25rem 0 0.75rem;
+}
+
+.ficha-detalle {
+  max-width: 62rem;
+}
+
+.ficha-detalle-cabecera {
+  margin: 1rem 0 1.5rem;
+}
+
+.ficha-detalle-cabecera h1 {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.9rem);
+  line-height: 1.1;
+}
+
+.ficha-detalle-resumen {
+  max-width: 50rem;
+  margin: 0.8rem 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.ficha-detalle-seccion {
+  margin: 1.75rem 0;
+}
+
+.ficha-detalle-seccion h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--fuente-titulo);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.galeria-ficha {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0.75rem;
+}
+
+.galeria-ficha figure {
+  margin: 0;
+}
+
+.galeria-ficha a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radio) + 0.1rem);
+  background: var(--bg-soft);
+  cursor: zoom-in;
+}
+
+.galeria-ficha a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.galeria-ficha img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.galeria-ficha a:hover img {
+  transform: scale(1.025);
+}
+
+.galeria-ficha figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.ficha-detalle-volver {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 2rem 0 0;
+}
+
+@media (max-width: 48rem) {
+  .galeria-ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.visor-fotos {
+  width: min(96vw, 72rem);
+  max-width: 96vw;
+  max-height: 94vh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radio);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+}
+
+.visor-fotos::backdrop {
+  background: rgba(8, 12, 20, 0.86);
+}
+
+.visor-fotos-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.visor-fotos-contador {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.visor-fotos-cerrar {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.visor-fotos-cerrar:hover,
+.visor-fotos-cerrar:focus-visible {
+  border-color: var(--accent);
+}
+
+.visor-fotos-imagen {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(94vh - 9.5rem);
+  margin: 0 auto;
+  object-fit: contain;
+  background: var(--bg-soft);
+}
+
+.visor-fotos-pie {
+  margin: 0;
+  padding: 0.65rem 0.9rem 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.visor-fotos-navegacion {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.9rem 0.85rem;
+}
+
+.visor-fotos-navegacion[hidden] {
+  display: none;
 }
