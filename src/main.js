@@ -76,6 +76,16 @@
       .trim();
   }
 
+  function cumpleRasgoLocal(tarjeta, rasgo) {
+    if (rasgo === "familia") {
+      return (
+        tarjeta.getAttribute("data-plaza") === "si" ||
+        tarjeta.getAttribute("data-parque") === "si"
+      );
+    }
+    return tarjeta.getAttribute("data-" + rasgo) === "si";
+  }
+
   var botones = Array.prototype.slice.call(
     document.querySelectorAll(".filtro[data-filter]")
   );
@@ -300,7 +310,7 @@
         }
         if (mostrar) {
           mostrar = rasgos.every(function (rasgo) {
-            return tarjeta.getAttribute("data-" + rasgo) === "si";
+            return cumpleRasgoLocal(tarjeta, rasgo);
           });
         }
         if (mostrar && terminos.length) {
@@ -361,6 +371,105 @@
     }
 
     actualizarBares();
+  }
+
+  var listaRestaurantes = document.getElementById("lista-restaurantes");
+  if (listaRestaurantes) {
+    var tarjetasRestaurante = Array.prototype.slice.call(
+      listaRestaurantes.querySelectorAll(".tarjeta-restaurante")
+    );
+    var buscadorRestaurantes = document.getElementById("buscador-restaurantes");
+    var ambitoRestaurantes = document.getElementById("filtro-ambito-restaurantes");
+    var botonesRasgoRestaurante = Array.prototype.slice.call(
+      document.querySelectorAll("[data-filtro-restaurante]")
+    );
+    var estadoRestaurantes = document.getElementById("restaurantes-estado");
+    var vacioRestaurantes = document.getElementById("restaurantes-filtro-vacio");
+    var limpiarRestaurantes = document.getElementById("limpiar-restaurantes");
+    var totalRestaurantes = tarjetasRestaurante.length;
+
+    var actualizarRestaurantes = function () {
+      var terminos = normalizar(buscadorRestaurantes ? buscadorRestaurantes.value : "")
+        .split(" ")
+        .filter(Boolean);
+      var ambito = ambitoRestaurantes ? ambitoRestaurantes.value : "todos";
+      var rasgos = botonesRasgoRestaurante
+        .filter(function (boton) {
+          return boton.getAttribute("aria-pressed") === "true";
+        })
+        .map(function (boton) {
+          return boton.getAttribute("data-filtro-restaurante");
+        });
+      var visibles = 0;
+
+      tarjetasRestaurante.forEach(function (tarjeta) {
+        var mostrar = true;
+        if (ambito !== "todos" && tarjeta.getAttribute("data-ambito") !== ambito) {
+          mostrar = false;
+        }
+        if (mostrar) {
+          mostrar = rasgos.every(function (rasgo) {
+            return cumpleRasgoLocal(tarjeta, rasgo);
+          });
+        }
+        if (mostrar && terminos.length) {
+          var busqueda = tarjeta.getAttribute("data-busqueda") || "";
+          mostrar = terminos.every(function (termino) {
+            return busqueda.indexOf(termino) !== -1;
+          });
+        }
+        tarjeta.hidden = !mostrar;
+        if (mostrar) {
+          visibles += 1;
+        }
+      });
+
+      if (estadoRestaurantes) {
+        estadoRestaurantes.textContent =
+          "Mostrando " +
+          visibles +
+          " de " +
+          totalRestaurantes +
+          (totalRestaurantes === 1 ? " restaurante." : " restaurantes.");
+      }
+      if (vacioRestaurantes) {
+        vacioRestaurantes.hidden = visibles !== 0;
+      }
+    };
+
+    botonesRasgoRestaurante.forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        var activo = boton.getAttribute("aria-pressed") === "true";
+        boton.setAttribute("aria-pressed", activo ? "false" : "true");
+        actualizarRestaurantes();
+      });
+    });
+
+    if (buscadorRestaurantes) {
+      buscadorRestaurantes.addEventListener("input", actualizarRestaurantes);
+    }
+    if (ambitoRestaurantes) {
+      ambitoRestaurantes.addEventListener("change", actualizarRestaurantes);
+    }
+    if (limpiarRestaurantes) {
+      limpiarRestaurantes.addEventListener("click", function () {
+        if (buscadorRestaurantes) {
+          buscadorRestaurantes.value = "";
+        }
+        if (ambitoRestaurantes) {
+          ambitoRestaurantes.value = "todos";
+        }
+        botonesRasgoRestaurante.forEach(function (boton) {
+          boton.setAttribute("aria-pressed", "false");
+        });
+        actualizarRestaurantes();
+        if (buscadorRestaurantes) {
+          buscadorRestaurantes.focus();
+        }
+      });
+    }
+
+    actualizarRestaurantes();
   }
 
   var barraPestanas = document.getElementById("pestanas-esmorzar");

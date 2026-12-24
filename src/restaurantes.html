@@ -7,8 +7,8 @@
   <title>Restaurantes: notas personales de visitas — Rutitas</title>
   <meta name="description" content="Notas personales de restaurantes visitados en las rutas desde Sueca: 23 restaurantes de las rutas y fichas propias de las visitas.">
   <meta name="theme-color" content="#F3EBDA">
-  <link rel="stylesheet" href="styles.css?v=20261222-7">
-  <script src="main.js?v=20261222-7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261224-1">
+  <script src="main.js?v=20261224-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
@@ -79,10 +79,36 @@
         <div class="seccion-cabecera">
           <p class="etiqueta">Directorio de las rutas</p>
           <h2 id="titulo-restaurantes-rutas">Restaurantes que aparecen en las rutas</h2>
-          <p>Estos son los restaurantes con terraza que ya figuran en las trece rutas publicadas. Los datos de cada ficha vienen de la ruta correspondiente y de sus fuentes enlazadas. Cuando visitemos uno y publiquemos la valoración, su tarjeta pasará a Visitados y se creará una ficha detallada con nuestras fotos y notas.</p>
+          <p>Estos son los restaurantes con terraza que ya figuran en las trece rutas publicadas. Los datos de cada ficha vienen de la ruta correspondiente y de sus fuentes enlazadas. Cuando visitemos uno y publiquemos la valoración, su tarjeta pasará a Visitados y se creará una ficha detallada con nuestras fotos y notas. Usa los filtros para buscar por municipio, ámbito o presencia de parque o plaza peatonal.</p>
         </div>
+        <p class="nota-criterios">La plaza peatonal y el parque infantil se comprueban a menos de 100 m en línea recta con OpenStreetMap (consulta del 24 de diciembre de 2026). Los locales sin datos suficientes quedan como «No verificado» y no entran en el filtro. «Con parque o plaza peatonal» muestra los locales que tienen al menos uno de los dos.</p>
+        <div class="filtros-bares" role="group" aria-label="Filtrar restaurantes">
+          <div class="filtro-campo filtro-busqueda">
+            <label for="buscador-restaurantes">Buscar</label>
+            <input type="search" id="buscador-restaurantes" name="buscador-restaurantes" placeholder="Restaurante, municipio o ruta" autocomplete="off">
+          </div>
+          <div class="filtro-campo">
+            <label for="filtro-ambito-restaurantes">Ámbito</label>
+            <select id="filtro-ambito-restaurantes" name="filtro-ambito-restaurantes">
+              <option value="todos">En ruta y fuera de ruta</option>
+              <option value="ruta">En ruta</option>
+              <option value="fuera">Fuera de ruta</option>
+            </select>
+          </div>
+          <div class="filtro-rasgos">
+            <span class="filtro-rasgos-titulo" id="titulo-rasgos-restaurantes">Servicios</span>
+            <div class="filtro-rasgos-botones" role="group" aria-labelledby="titulo-rasgos-restaurantes">
+              <button class="filtro filtro-rasgo" type="button" data-filtro-restaurante="familia" aria-pressed="false">Con parque o plaza peatonal</button>
+              <button class="filtro filtro-rasgo" type="button" data-filtro-restaurante="plaza" aria-pressed="false">Plaza peatonal</button>
+              <button class="filtro filtro-rasgo" type="button" data-filtro-restaurante="parque" aria-pressed="false">Parque infantil &lt;100 m</button>
+            </div>
+          </div>
+          <button class="filtro filtro-limpiar" type="button" id="limpiar-restaurantes">Limpiar filtros</button>
+        </div>
+        <p class="filtros-estado" id="restaurantes-estado" role="status" aria-live="polite">Mostrando 23 restaurantes.</p>
+        <p class="premios-vacio" id="restaurantes-filtro-vacio" hidden>No hay restaurantes que cumplan todos los filtros. Prueba a quitar alguno o pulsa «Limpiar filtros».</p>
         <ul class="rejilla-comer" id="lista-restaurantes" aria-label="Restaurantes de las rutas">
-          <li id="ficha-restaurante-marchena" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="restaurante marchena ctra. albufera, 15 · 46820 anna anna restaurante junto al lago de anna, con terraza amplia y ambiente tranquilo. prepara arroces por encargo, platos variados y un caldero de ajos tiernos con secreto iberico. tiene alternativas vegetarianas y sin gluten. terraza: si, terraza amplia junto al lago. precio: aproximadamente 20 € por persona. horario: miercoles a domingo, de 9:00 a 17:00. lunes y martes cerrado. perros: aceptan mascotas. reservas: recomendable reservar. telefono 613 27 18 98. capacidad de 500 personas, segun la ficha comarcal. la canal (ficha, horario y servicios) · ayuntamiento de anna (restauracion) · google maps">
+          <li id="ficha-restaurante-marchena" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="restaurante marchena ctra. albufera, 15 · 46820 anna anna restaurante junto al lago de anna, con terraza amplia y ambiente tranquilo. prepara arroces por encargo, platos variados y un caldero de ajos tiernos con secreto iberico. tiene alternativas vegetarianas y sin gluten. terraza: si, terraza amplia junto al lago. precio: aproximadamente 20 € por persona. horario: miercoles a domingo, de 9:00 a 17:00. lunes y martes cerrado. perros: aceptan mascotas. reservas: recomendable reservar. telefono 613 27 18 98. capacidad de 500 personas, segun la ficha comarcal. la canal (ficha, horario y servicios) · ayuntamiento de anna (restauracion) · google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Restaurante Marchena</h3>
@@ -93,6 +119,7 @@
             <p class="esmorzar-desc">Restaurante junto al lago de Anna, con terraza amplia y ambiente tranquilo. Prepara arroces por encargo, platos variados y un caldero de ajos tiernos con secreto ibérico. Tiene alternativas vegetarianas y sin gluten.</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> Sí, terraza amplia junto al lago.</li>
+                <li><strong>Plaza o parque infantil:</strong> No consta plaza peatonal a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> Aproximadamente 20 € por persona.</li>
                 <li><strong>Horario:</strong> Miércoles a domingo, de 9:00 a 17:00. Lunes y martes cerrado.</li>
                 <li><strong>Perros:</strong> Aceptan mascotas.</li>
@@ -101,7 +128,7 @@
             <p class="comer-enlaces"><a href="https://www.lacanalturismo.com/restaurantes/bar-restaurante/restaurante-marchena-anna/" rel="noopener noreferrer">La Canal (ficha, horario y servicios)</a> · <a href="https://www.ayuntamientoanna.es/restauracion" rel="noopener noreferrer">Ayuntamiento de Anna (restauración)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Marchena+Ctra+Albufera+15+Anna+Valencia" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/anna.html#comer">Ver en la ruta Anna y el palacio de los Condes de Cervellón</a></p>
           </li>
-          <li id="ficha-casa-rosa" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="casa rosa carrer sant roc, 2 · bocairent bocairent  terraza: si, con mesas al exterior. precio: cocina casera con pescado, carnes y opciones vegetarianas; precio orientativo de 10 a 20 € por persona. perros: local pet-friendly segun la guia gastronomica; confirma la terraza al reservar. guia del restaurante · google maps">
+          <li id="ficha-casa-rosa" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="casa rosa carrer sant roc, 2 · bocairent bocairent  terraza: si, con mesas al exterior. precio: cocina casera con pescado, carnes y opciones vegetarianas; precio orientativo de 10 a 20 € por persona. perros: local pet-friendly segun la guia gastronomica; confirma la terraza al reservar. guia del restaurante · google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Casa Rosa</h3>
@@ -109,15 +136,17 @@
               <span class="insignia insignia-precio">10–20 €</span>
             </div>
             <p class="comer-zona">Carrer Sant Roc, 2 · Bocairent</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, con mesas al exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, vía peatonal o plaza a unos 28 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> cocina casera con pescado, carnes y opciones vegetarianas; precio orientativo de 10 a 20 € por persona.</li>
                 <li><strong>Perros:</strong> local pet-friendly según la guía gastronómica; confirma la terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.lamargot.es/restaurante-casa-rosa-en-bocairent-provincia-de-valencia-valencia/" rel="noopener noreferrer">Guía del restaurante</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Casa+Rosa+Carrer+Sant+Roc+Bocairent" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/bocairent.html#comer">Ver en la ruta Bocairent</a></p>
           </li>
-          <li id="ficha-la-forastera" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la forastera avinguda d&#x27;espanya, 24 · bocairent bocairent  terraza: si, con vistas al pueblo y a la sierra. precio: bar de tapas y raciones; resenas recientes indican entre 10 y 20 € por persona. perros: admitidos segun la ficha del local y las resenas; confirma la terraza al reservar. guia del restaurante · google maps">
+          <li id="ficha-la-forastera" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la forastera avinguda d&#x27;espanya, 24 · bocairent bocairent  terraza: si, con vistas al pueblo y a la sierra. precio: bar de tapas y raciones; resenas recientes indican entre 10 y 20 € por persona. perros: admitidos segun la ficha del local y las resenas; confirma la terraza al reservar. guia del restaurante · google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>La Forastera</h3>
@@ -125,15 +154,17 @@
               <span class="insignia insignia-precio">10–20 €</span>
             </div>
             <p class="comer-zona">Avinguda d&#x27;Espanya, 24 · Bocairent</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, con vistas al pueblo y a la sierra.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Carrer Tramussol a unos 35 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> bar de tapas y raciones; reseñas recientes indican entre 10 y 20 € por persona.</li>
                 <li><strong>Perros:</strong> admitidos según la ficha del local y las reseñas; confirma la terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.lamargot.es/la-forastera-en-bocairent-provincia-de-valencia-valencia/" rel="noopener noreferrer">Guía del restaurante</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Forastera+Avinguda+Espanya+24+Bocairent" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/bocairent.html#comer">Ver en la ruta Bocairent</a></p>
           </li>
-          <li id="ficha-el-colmado" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="el colmado calle moreria, 10 · castellon de la plana castellon de la plana  terraza: si, terraza exterior. precio: taberna de vermuts, conservas y tapas, con platos de 10 a 20 €. confirma el precio actual. perros: confirma la admision en terraza al reservar. sluurpy (carta y resenas) · google maps">
+          <li id="ficha-el-colmado" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="el colmado calle moreria, 10 · castellon de la plana castellon de la plana  terraza: si, terraza exterior. precio: taberna de vermuts, conservas y tapas, con platos de 10 a 20 €. confirma el precio actual. perros: confirma la admision en terraza al reservar. sluurpy (carta y resenas) · google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>El Colmado</h3>
@@ -143,13 +174,14 @@
             <p class="comer-zona">Calle Morería, 10 · Castellón de la Plana</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> Sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> No consta plaza peatonal a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> Taberna de vermuts, conservas y tapas, con platos de 10 a 20 €. Confirma el precio actual.</li>
                 <li><strong>Perros:</strong> Confirma la admisión en terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.sluurpy.es/castell%C3%B3n-de-la-plana/restaurant/1886024/el-colmado" rel="noopener noreferrer">Sluurpy (carta y reseñas)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Colmado+Calle+Morer%C3%ADa+10+Castell%C3%B3n" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/castellon.html#comer">Ver en la ruta Castellón</a></p>
           </li>
-          <li id="ficha-restaurante-candela" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="restaurante candela calle alloza, 185 · castellon de la plana castellon de la plana  terraza: si, terraza exterior. precio: cocina mediterranea con platos de 10 a 20 €; una resena de 2026 cita el menu semanal a 15 €. confirma el precio actual. perros: confirma la admision en terraza al reservar. sluurpy (carta y resenas) · google maps">
+          <li id="ficha-restaurante-candela" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="restaurante candela calle alloza, 185 · castellon de la plana castellon de la plana  terraza: si, terraza exterior. precio: cocina mediterranea con platos de 10 a 20 €; una resena de 2026 cita el menu semanal a 15 €. confirma el precio actual. perros: confirma la admision en terraza al reservar. sluurpy (carta y resenas) · google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Restaurante Candela</h3>
@@ -157,15 +189,17 @@
               <span class="insignia insignia-precio">10–20 €</span>
             </div>
             <p class="comer-zona">Calle Alloza, 185 · Castellón de la Plana</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> Sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Carrer de Rossell a unos 98 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> Cocina mediterránea con platos de 10 a 20 €; una reseña de 2026 cita el menú semanal a 15 €. Confirma el precio actual.</li>
                 <li><strong>Perros:</strong> Confirma la admisión en terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.sluurpy.es/castell%C3%B3n-de-la-plana/restaurant/1879668/restaurante-candela" rel="noopener noreferrer">Sluurpy (carta y reseñas)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Candela+Calle+Alloza+185+Castell%C3%B3n" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/castellon.html#comer">Ver en la ruta Castellón</a></p>
           </li>
-          <li id="ficha-cafeteria-bar-la-baronia" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="cafeteria bar la baronia placa de la baronia, 8 · chulilla chulilla  terraza: si, terraza en la plaza del pueblo. precio: menu casero de 15 a 16 € por persona segun resenas recientes; tambien tapas y bocadillos. perros: confirma en terraza al reservar. ficha y resenas · google maps">
+          <li id="ficha-cafeteria-bar-la-baronia" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="cafeteria bar la baronia placa de la baronia, 8 · chulilla chulilla  terraza: si, terraza en la plaza del pueblo. precio: menu casero de 15 a 16 € por persona segun resenas recientes; tambien tapas y bocadillos. perros: confirma en terraza al reservar. ficha y resenas · google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Cafetería Bar La Baronia</h3>
@@ -175,13 +209,14 @@
             <p class="comer-zona">Plaça de la Baronia, 8 · Chulilla</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza en la plaza del pueblo.</li>
+                <li><strong>Plaza o parque infantil:</strong> No verificado a menos de 100 m en esta revisión.</li>
                 <li><strong>Precio:</strong> menú casero de 15 a 16 € por persona según reseñas recientes; también tapas y bocadillos.</li>
                 <li><strong>Perros:</strong> confirma en terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.sluurpy.es/chulilla/restaurant/1939035/cafeteria-bar-la-baronia" rel="noopener noreferrer">Ficha y reseñas</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Cafeteria+Bar+La+Baronia+Chulilla" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/chulilla.html#comer">Ver en la ruta Chulilla</a></p>
           </li>
-          <li id="ficha-la-rueda" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la rueda avenida ermita, 15 · chulilla chulilla  terraza: si, terraza con vistas a la montana. precio: menu de 17 € por persona (bebida aparte); de lunes a viernes hay menu de trabajadores de 10,80 €. la carta oscila entre 25 y 30 €. perros: figura con la etiqueta de perros admitidos y terraza; confirma al reservar. web del restaurante · google maps">
+          <li id="ficha-la-rueda" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la rueda avenida ermita, 15 · chulilla chulilla  terraza: si, terraza con vistas a la montana. precio: menu de 17 € por persona (bebida aparte); de lunes a viernes hay menu de trabajadores de 10,80 €. la carta oscila entre 25 y 30 €. perros: figura con la etiqueta de perros admitidos y terraza; confirma al reservar. web del restaurante · google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>La Rueda</h3>
@@ -191,13 +226,14 @@
             <p class="comer-zona">Avenida Ermita, 15 · Chulilla</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza con vistas a la montaña.</li>
+                <li><strong>Plaza o parque infantil:</strong> No verificado a menos de 100 m en esta revisión.</li>
                 <li><strong>Precio:</strong> menú de 17 € por persona (bebida aparte); de lunes a viernes hay menú de trabajadores de 10,80 €. La carta oscila entre 25 y 30 €.</li>
                 <li><strong>Perros:</strong> figura con la etiqueta de perros admitidos y terraza; confirma al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="http://www.ruralrueda.com/larueda.html" rel="noopener noreferrer">Web del restaurante</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+La+Rueda+Chulilla" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/chulilla.html#comer">Ver en la ruta Chulilla</a></p>
           </li>
-          <li id="ficha-el-balco-del-micalet" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="el balco del micalet carrer de la tapineria · ciutat vella, valencia ciutat vella, valencia  terraza: si, confirmada en la ficha de thefork. precio: precio medio de 20 € por persona; cocina mediterranea y paella valenciana. perros: confirma al reservar. thefork · google maps">
+          <li id="ficha-el-balco-del-micalet" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="el balco del micalet carrer de la tapineria · ciutat vella, valencia ciutat vella, valencia  terraza: si, confirmada en la ficha de thefork. precio: precio medio de 20 € por persona; cocina mediterranea y paella valenciana. perros: confirma al reservar. thefork · google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>El Balcó del Micalet</h3>
@@ -205,15 +241,17 @@
               <span class="insignia insignia-precio">Precio medio 20 €</span>
             </div>
             <p class="comer-zona">Carrer de la Tapineria · Ciutat Vella, València</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, confirmada en la ficha de TheFork.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Carrer de la Tapineria a unos 8 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio medio de 20 € por persona; cocina mediterránea y paella valenciana.</li>
                 <li><strong>Perros:</strong> confirma al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.thefork.es/restaurante/el-balco-del-micalet-r74431" rel="noopener noreferrer">TheFork</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=El+Balco+del+Micalet+Valencia" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/valencia.html#comer">Ver en la ruta València</a></p>
           </li>
-          <li id="ficha-els-martinets" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="els martinets avenida blasco ibanez, 16 · cullera cullera  terraza: si, terraza exterior. precio: precio orientativo de 10 a 20 € por persona; menus populares en torno a 14–17 € segun resenas. perros: confirma en terraza al reservar. ficha y resenas · google maps">
+          <li id="ficha-els-martinets" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="els martinets avenida blasco ibanez, 16 · cullera cullera  terraza: si, terraza exterior. precio: precio orientativo de 10 a 20 € por persona; menus populares en torno a 14–17 € segun resenas. perros: confirma en terraza al reservar. ficha y resenas · google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Els Martinets</h3>
@@ -223,13 +261,14 @@
             <p class="comer-zona">Avenida Blasco Ibáñez, 16 · Cullera</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> No consta plaza peatonal a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio orientativo de 10 a 20 € por persona; menús populares en torno a 14–17 € según reseñas.</li>
                 <li><strong>Perros:</strong> confirma en terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://restaurantes-cerca-de-mi.es/f/restaurante-els-martinets-197804/" rel="noopener noreferrer">Ficha y reseñas</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Els+Martinets+Cullera" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/cullera.html#comer">Ver en la ruta Cullera</a></p>
           </li>
-          <li id="ficha-la-terraza-de-julieta" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la terraza de julieta carrer del poeta miguel hernandez, 8 · cullera cullera  terraza: si, terraza exterior segun las resenas. precio: precio medio de 18 € por persona en thefork; carta de pizzas y platos caseros. perros: confirma en terraza al reservar. thefork · google maps">
+          <li id="ficha-la-terraza-de-julieta" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la terraza de julieta carrer del poeta miguel hernandez, 8 · cullera cullera  terraza: si, terraza exterior segun las resenas. precio: precio medio de 18 € por persona en thefork; carta de pizzas y platos caseros. perros: confirma en terraza al reservar. thefork · google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>La Terraza de Julieta</h3>
@@ -237,15 +276,17 @@
               <span class="insignia insignia-precio">Precio medio 18 €</span>
             </div>
             <p class="comer-zona">Carrer del Poeta Miguel Hernández, 8 · Cullera</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza exterior según las reseñas.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Passatge Alzira a unos 62 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio medio de 18 € por persona en TheFork; carta de pizzas y platos caseros.</li>
                 <li><strong>Perros:</strong> confirma en terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.thefork.es/restaurante/la-terraza-de-julieta-r872814" rel="noopener noreferrer">TheFork</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Terraza+de+Julieta+Cullera" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/cullera.html#comer">Ver en la ruta Cullera</a></p>
           </li>
-          <li id="ficha-el-canto" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="el canto carrer de loreto, 8 · denia denia  terraza: si, terraza exterior. precio: precio medio de 20 € por persona; cocina espanola. perros: confirma al reservar. google maps">
+          <li id="ficha-el-canto" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="el canto carrer de loreto, 8 · denia denia  terraza: si, terraza exterior. precio: precio medio de 20 € por persona; cocina espanola. perros: confirma al reservar. google maps plaza peatonal parque infantil" data-plaza="si" data-parque="si">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>El Canto</h3>
@@ -253,15 +294,17 @@
               <span class="insignia insignia-precio">Precio medio 20 €</span>
             </div>
             <p class="comer-zona">Carrer de Loreto, 8 · Dénia</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span><span class="insignia insignia-servicio">Parque infantil &lt;100 m</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Carrer Banys Arabs a unos 25 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). Sí, parque infantil a unos 83 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio medio de 20 € por persona; cocina española.</li>
                 <li><strong>Perros:</strong> confirma al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.google.com/maps/search/?api=1&amp;query=El+Canto+Carrer+de+Loreto+8+Denia" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/denia.html#comer">Ver en la ruta Dénia</a></p>
           </li>
-          <li id="ficha-el-redoli" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="el redoli carrer de loreto, 16 · denia denia  terraza: si, terraza exterior. precio: precio medio de 15 € por persona; cocina mediterranea y de mercado. perros: confirma al reservar. google maps">
+          <li id="ficha-el-redoli" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="el redoli carrer de loreto, 16 · denia denia  terraza: si, terraza exterior. precio: precio medio de 15 € por persona; cocina mediterranea y de mercado. perros: confirma al reservar. google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>El Redolí</h3>
@@ -269,15 +312,17 @@
               <span class="insignia insignia-precio">Precio medio 15 €</span>
             </div>
             <p class="comer-zona">Carrer de Loreto, 16 · Dénia</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Carrer Sant Josep a unos 29 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio medio de 15 € por persona; cocina mediterránea y de mercado.</li>
                 <li><strong>Perros:</strong> confirma al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.google.com/maps/search/?api=1&amp;query=El+Redoli+Carrer+de+Loreto+16+Denia" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/denia.html#comer">Ver en la ruta Dénia</a></p>
           </li>
-          <li id="ficha-arroceria-el-ravatjol" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="arroceria el ravatjol carrer del santissim crist de la salut, 10 · el palmar el palmar  terraza: si, terraza exterior junto al restaurante. precio: menu del dia a 20 € por persona con iva incluido, segun su web; en la carta y en temporada puede variar. perros: admitidos en la terraza segun resenas recientes, que citan que le pusieron agua al perro; confirma al reservar. web oficial · google maps">
+          <li id="ficha-arroceria-el-ravatjol" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="arroceria el ravatjol carrer del santissim crist de la salut, 10 · el palmar el palmar  terraza: si, terraza exterior junto al restaurante. precio: menu del dia a 20 € por persona con iva incluido, segun su web; en la carta y en temporada puede variar. perros: admitidos en la terraza segun resenas recientes, que citan que le pusieron agua al perro; confirma al reservar. web oficial · google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Arrocería El Ravatjol</h3>
@@ -287,13 +332,14 @@
             <p class="comer-zona">Carrer del Santíssim Crist de la Salut, 10 · El Palmar</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza exterior junto al restaurante.</li>
+                <li><strong>Plaza o parque infantil:</strong> No consta plaza peatonal a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> menú del día a 20 € por persona con IVA incluido, según su web; en la carta y en temporada puede variar.</li>
                 <li><strong>Perros:</strong> admitidos en la terraza según reseñas recientes, que citan que le pusieron agua al perro; confirma al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.restauranteravatjol.com/menu-del-dia/" rel="noopener noreferrer">Web oficial</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Arroceria+El+Ravatjol+El+Palmar" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/albufera.html#comer">Ver en la ruta Albufera y El Palmar</a></p>
           </li>
-          <li id="ficha-new-complices-gastrobar" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="new complices gastrobar placa de la vila, 3 · gandia gandia  terraza: si, terraza exterior. precio: precio medio de 20 € por persona en thefork; menu del dia a 13,50 €. perros: confirma al reservar. thefork · google maps">
+          <li id="ficha-new-complices-gastrobar" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="new complices gastrobar placa de la vila, 3 · gandia gandia  terraza: si, terraza exterior. precio: precio medio de 20 € por persona en thefork; menu del dia a 13,50 €. perros: confirma al reservar. thefork · google maps plaza peatonal parque infantil" data-plaza="si" data-parque="si">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>New Complices Gastrobar</h3>
@@ -301,15 +347,17 @@
               <span class="insignia insignia-precio">Precio medio 20 €</span>
             </div>
             <p class="comer-zona">Plaça de la Vila, 3 · Gandia</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span><span class="insignia insignia-servicio">Parque infantil &lt;100 m</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Plaça Major a unos 48 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). Sí, parque infantil a unos 66 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio medio de 20 € por persona en TheFork; menú del día a 13,50 €.</li>
                 <li><strong>Perros:</strong> confirma al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.thefork.es/restaurante/new-complices-gastrobar-r803840" rel="noopener noreferrer">TheFork</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=New+Complices+Gastrobar+Gandia" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/gandia.html#comer">Ver en la ruta Gandia</a></p>
           </li>
-          <li id="ficha-la-pizzeria" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la pizzeria carrer de galicia, 5 · grau de gandia grau de gandia  terraza: si, terraza exterior. precio: precio medio de 20 € por persona en thefork; cocina italiana. perros: confirma al reservar. google maps">
+          <li id="ficha-la-pizzeria" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la pizzeria carrer de galicia, 5 · grau de gandia grau de gandia  terraza: si, terraza exterior. precio: precio medio de 20 € por persona en thefork; cocina italiana. perros: confirma al reservar. google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>La Pizzería</h3>
@@ -319,13 +367,14 @@
             <p class="comer-zona">Carrer de Galicia, 5 · Grau de Gandia</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> No consta plaza peatonal a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio medio de 20 € por persona en TheFork; cocina italiana.</li>
                 <li><strong>Perros:</strong> confirma al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Pizzeria+Carrer+Galicia+5+Grau+de+Gandia" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/gandia.html#comer">Ver en la ruta Gandia</a></p>
           </li>
-          <li id="ficha-la-taverna-de-la-serp" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la taverna de la serp carrer del castell, 43 · sagunt sagunt  terraza: si, terraza con vistas al castillo y al anfiteatro segun resenas. precio: precio orientativo de 10 a 20 € por persona; taberna de tapas y cerveza artesanal. perros: confirma en terraza al reservar. ficha y resenas · google maps">
+          <li id="ficha-la-taverna-de-la-serp" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="la taverna de la serp carrer del castell, 43 · sagunt sagunt  terraza: si, terraza con vistas al castillo y al anfiteatro segun resenas. precio: precio orientativo de 10 a 20 € por persona; taberna de tapas y cerveza artesanal. perros: confirma en terraza al reservar. ficha y resenas · google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>La Taverna de la Serp</h3>
@@ -333,15 +382,17 @@
               <span class="insignia insignia-precio">10–20 €</span>
             </div>
             <p class="comer-zona">Carrer del Castell, 43 · Sagunt</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza con vistas al castillo y al anfiteatro según reseñas.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Carrer de la Vella Sang a unos 29 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio orientativo de 10 a 20 € por persona; taberna de tapas y cerveza artesanal.</li>
                 <li><strong>Perros:</strong> confirma en terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.sluurpy.es/sagunto/restaurant/1905577/la-taverna-de-la-serp" rel="noopener noreferrer">Ficha y reseñas</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Taverna+de+la+Serp+Carrer+del+Castell+43+Sagunto" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/sagunt.html#comer">Ver en la ruta Sagunt</a></p>
           </li>
-          <li id="ficha-meson-casa-felipe" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="meson casa felipe calle castillo, 21 · sagunt sagunt  terraza: si, terraza exterior. precio: precio medio de 20 € por persona; cocina tradicional valenciana de arroces y pescados. perros: confirma en terraza al reservar. ficha · google maps">
+          <li id="ficha-meson-casa-felipe" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="meson casa felipe calle castillo, 21 · sagunt sagunt  terraza: si, terraza exterior. precio: precio medio de 20 € por persona; cocina tradicional valenciana de arroces y pescados. perros: confirma en terraza al reservar. ficha · google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Mesón Casa Felipe</h3>
@@ -351,13 +402,14 @@
             <p class="comer-zona">Calle Castillo, 21 · Sagunt</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> No consta plaza peatonal a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio medio de 20 € por persona; cocina tradicional valenciana de arroces y pescados.</li>
                 <li><strong>Perros:</strong> confirma en terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://listae.me/informacion-restaurante/meson-casa-felipe-001/" rel="noopener noreferrer">Ficha</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Meson+Casa+Felipe+Calle+Castillo+21+Sagunto" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/sagunt.html#comer">Ver en la ruta Sagunt</a></p>
           </li>
-          <li id="ficha-bar-trinquet" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="bar trinquet carrer del convent, junto al monasterio · simat de la valldigna simat de la valldigna  terraza: terraza peatonal con vistas a la entrada del monasterio. precio: bar de «esmorzar» y cocina casera; resenas recientes citan «esmorzar» desde 10 € y menus en torno a 15 €. perros: confirma en terraza al reservar. simat turisme · google maps">
+          <li id="ficha-bar-trinquet" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="bar trinquet carrer del convent, junto al monasterio · simat de la valldigna simat de la valldigna  terraza: terraza peatonal con vistas a la entrada del monasterio. precio: bar de «esmorzar» y cocina casera; resenas recientes citan «esmorzar» desde 10 € y menus en torno a 15 €. perros: confirma en terraza al reservar. simat turisme · google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Bar Trinquet</h3>
@@ -367,13 +419,14 @@
             <p class="comer-zona">Carrer del Convent, junto al monasterio · Simat de la Valldigna</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> terraza peatonal con vistas a la entrada del monasterio.</li>
+                <li><strong>Plaza o parque infantil:</strong> No verificado a menos de 100 m en esta revisión.</li>
                 <li><strong>Precio:</strong> bar de «esmorzar» y cocina casera; reseñas recientes citan «esmorzar» desde 10 € y menús en torno a 15 €.</li>
                 <li><strong>Perros:</strong> confirma en terraza al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.turismesimat.com/simat/web_php/index.php?contenido=fichaComercial&amp;id=39&amp;idContacto=25&amp;mode=list" rel="noopener noreferrer">Simat Turisme</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar+Trinquet+Simat+de+la+Valldigna" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/simat.html#comer">Ver en la ruta Simat de la Valldigna</a></p>
           </li>
-          <li id="ficha-ca-ramonet" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="ca ramonet carrer major, 19 · simat de la valldigna simat de la valldigna  terraza: si, patio trasero segun la ficha y las resenas del local. precio: menu del dia de 10,50 € en dia laborable; cocina casera y opciones veganas. perros: no hay confirmacion oficial; pregunta al reservar. ficha del restaurante · google maps">
+          <li id="ficha-ca-ramonet" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="ca ramonet carrer major, 19 · simat de la valldigna simat de la valldigna  terraza: si, patio trasero segun la ficha y las resenas del local. precio: menu del dia de 10,50 € en dia laborable; cocina casera y opciones veganas. perros: no hay confirmacion oficial; pregunta al reservar. ficha del restaurante · google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Ca Ramonet</h3>
@@ -381,15 +434,17 @@
               <span class="insignia insignia-precio">Menú 10,50 €</span>
             </div>
             <p class="comer-zona">Carrer Major, 19 · Simat de la Valldigna</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, patio trasero según la ficha y las reseñas del local.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Plaça de la Font Gran a unos 35 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> menú del día de 10,50 € en día laborable; cocina casera y opciones veganas.</li>
                 <li><strong>Perros:</strong> no hay confirmación oficial; pregunta al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.corner.inc/place/ptykn1xdAwjA" rel="noopener noreferrer">Ficha del restaurante</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ca+Ramonet+Carrer+Major+19+Simat+de+la+Valldigna" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/simat.html#comer">Ver en la ruta Simat de la Valldigna</a></p>
           </li>
-          <li id="ficha-bar-patraix" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="bar patraix placa de patraix, 12 · valencia valencia bar de plaza con terraza y cocina espanola. es una de las paradas para comer despues del paseo por el barrio historico. terraza: si, terraza exterior. precio: de 10 a 20 € por persona. valoracion: 4,0 sobre 5 con 1.377 resenas de google (ficha de sluurpy actualizada el 5 de junio de 2025). perros: confirma la admision en terraza al reservar. sluurpy (resenas y servicios) · google maps">
+          <li id="ficha-bar-patraix" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="bar patraix placa de patraix, 12 · valencia valencia bar de plaza con terraza y cocina espanola. es una de las paradas para comer despues del paseo por el barrio historico. terraza: si, terraza exterior. precio: de 10 a 20 € por persona. valoracion: 4,0 sobre 5 con 1.377 resenas de google (ficha de sluurpy actualizada el 5 de junio de 2025). perros: confirma la admision en terraza al reservar. sluurpy (resenas y servicios) · google maps plaza peatonal parque infantil" data-plaza="si" data-parque="si">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Bar Patraix</h3>
@@ -397,9 +452,11 @@
               <span class="insignia insignia-precio">10–20 €</span>
             </div>
             <p class="comer-zona">Plaça de Patraix, 12 · València</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span><span class="insignia insignia-servicio">Parque infantil &lt;100 m</span></p>
             <p class="esmorzar-desc">Bar de plaza con terraza y cocina española. Es una de las paradas para comer después del paseo por el barrio histórico.</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> Sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Plaça de Patraix a unos 3 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). Sí, parque infantil a unos 72 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> De 10 a 20 € por persona.</li>
                 <li><strong>Valoración:</strong> 4,0 sobre 5 con 1.377 reseñas de Google (ficha de Sluurpy actualizada el 5 de junio de 2025).</li>
                 <li><strong>Perros:</strong> Confirma la admisión en terraza al reservar.</li>
@@ -407,7 +464,7 @@
             <p class="comer-enlaces"><a href="https://www.sluurpy.es/valencia/restaurant/1855487/bar-patraix" rel="noopener noreferrer">Sluurpy (reseñas y servicios)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar+Patraix+Pla%C3%A7a+de+Patraix+12+Val%C3%A8ncia" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/valencia-patraix.html#comer">Ver en la ruta València: Patraix y Sant Isidre</a></p>
           </li>
-          <li id="ficha-bar-restaurante-vara-de-quart" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="bar restaurante vara de quart carrer dels gremis, 10 a · valencia valencia bar restaurante con terraza exterior y salon climatizado, en la zona de vara de quart. terraza: si, terraza exterior. precio: de 10 a 20 € por persona. salon: comedor climatizado para dias de frio o lluvia. perros: confirma la admision en terraza al reservar. lamargot (ficha y servicios) · google maps">
+          <li id="ficha-bar-restaurante-vara-de-quart" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="bar restaurante vara de quart carrer dels gremis, 10 a · valencia valencia bar restaurante con terraza exterior y salon climatizado, en la zona de vara de quart. terraza: si, terraza exterior. precio: de 10 a 20 € por persona. salon: comedor climatizado para dias de frio o lluvia. perros: confirma la admision en terraza al reservar. lamargot (ficha y servicios) · google maps" data-plaza="no" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Bar Restaurante Vara de Quart</h3>
@@ -418,6 +475,7 @@
             <p class="esmorzar-desc">Bar restaurante con terraza exterior y salón climatizado, en la zona de Vara de Quart.</p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> Sí, terraza exterior.</li>
+                <li><strong>Plaza o parque infantil:</strong> No consta plaza peatonal a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> De 10 a 20 € por persona.</li>
                 <li><strong>Salón:</strong> Comedor climatizado para días de frío o lluvia.</li>
                 <li><strong>Perros:</strong> Confirma la admisión en terraza al reservar.</li>
@@ -425,7 +483,7 @@
             <p class="comer-enlaces"><a href="https://www.lamargot.es/bar-restaurante-vara-de-quart-en-patraix-ciudad-de-valencia/" rel="noopener noreferrer">Lamargot (ficha y servicios)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar+Restaurante+Vara+de+Quart+Carrer+dels+Gremis+10+Val%C3%A8ncia" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/valencia-patraix.html#comer">Ver en la ruta València: Patraix y Sant Isidre</a></p>
           </li>
-          <li id="ficha-pierino" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="pierino avinguda d&#x27;arago, 36 · valencia valencia  terraza: si, confirmada en la ficha de thefork. precio: precio medio de 20 € por persona en thefork; cocina italiana. perros: confirma al reservar. thefork · google maps">
+          <li id="ficha-pierino" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="pierino avinguda d&#x27;arago, 36 · valencia valencia  terraza: si, confirmada en la ficha de thefork. precio: precio medio de 20 € por persona en thefork; cocina italiana. perros: confirma al reservar. thefork · google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Pierino</h3>
@@ -433,15 +491,17 @@
               <span class="insignia insignia-precio">Precio medio 20 €</span>
             </div>
             <p class="comer-zona">Avinguda d&#x27;Aragó, 36 · València</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, confirmada en la ficha de TheFork.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Passatge de Quesaas a unos 74 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> precio medio de 20 € por persona en TheFork; cocina italiana.</li>
                 <li><strong>Perros:</strong> confirma al reservar.</li>
             </ul>
             <p class="comer-enlaces"><a href="https://www.thefork.es/restaurante/pierino-r836255" rel="noopener noreferrer">TheFork</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pierino+Avinguda+Aragó+36+Valencia" rel="noopener noreferrer">Google Maps</a></p>
             <p class="visita-ficha"><a href="rutas/valencia.html#comer">Ver en la ruta València</a></p>
           </li>
-          <li id="ficha-els-porxes-cuina-de-mercat" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="els porxes – cuina de mercat placa del mercat · xativa xativa  terraza: si, terraza exterior en la plaza. precio: menu del dia de 14 € segun resena de 2025; los fines de semana ronda los 18–20 €. la carta puede subir a 20–30 €, asi que pide el menu si quieres mantener el presupuesto. perros: dog-friendly segun resenas y guia gastronomica; confirma la terraza al reservar. guia gastronomica · google maps">
+          <li id="ficha-els-porxes-cuina-de-mercat" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="els porxes – cuina de mercat placa del mercat · xativa xativa  terraza: si, terraza exterior en la plaza. precio: menu del dia de 14 € segun resena de 2025; los fines de semana ronda los 18–20 €. la carta puede subir a 20–30 €, asi que pide el menu si quieres mantener el presupuesto. perros: dog-friendly segun resenas y guia gastronomica; confirma la terraza al reservar. guia gastronomica · google maps plaza peatonal" data-plaza="si" data-parque="no">
             <div class="comer-cabecera">
               <div class="comer-titulo">
                 <h3>Els Porxes – Cuina de Mercat</h3>
@@ -449,8 +509,10 @@
               <span class="insignia insignia-precio">Menú 14–20 €</span>
             </div>
             <p class="comer-zona">Plaça del Mercat · Xàtiva</p>
+            <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Plaza peatonal</span></p>
             <ul class="comer-datos">
               <li><strong>Terraza:</strong> sí, terraza exterior en la plaza.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí, Plaça del Mercat a unos 2 m del punto consultado (OpenStreetMap, 24 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 24 de diciembre de 2026).</li>
                 <li><strong>Precio:</strong> menú del día de 14 € según reseña de 2025; los fines de semana ronda los 18–20 €. La carta puede subir a 20–30 €, así que pide el menú si quieres mantener el presupuesto.</li>
                 <li><strong>Perros:</strong> dog-friendly según reseñas y guía gastronómica; confirma la terraza al reservar.</li>
             </ul>
