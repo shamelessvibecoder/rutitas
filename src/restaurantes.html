@@ -7,8 +7,8 @@
   <title>Restaurantes: notas personales de visitas — Rutitas</title>
   <meta name="description" content="Notas personales de restaurantes visitados en las rutas desde Sueca: 24 restaurantes de las rutas y fichas propias de las visitas.">
   <meta name="theme-color" content="#F3EBDA">
-  <link rel="stylesheet" href="styles.css?v=20261224-1">
-  <script src="main.js?v=20261224-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261226-1">
+  <script src="main.js?v=20261226-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
@@ -49,7 +49,7 @@
           <div class="seccion-cabecera">
             <p class="etiqueta">Notas personales de restaurantes</p>
             <h1 id="titulo-restaurantes">Restaurantes: lo que anotamos tras cada visita</h1>
-            <p>Esta página reúne los restaurantes que aparecen en las rutas y las fichas propias que se crean cuando visito uno y tomo notas. No es una guía para terceros: es un bloc de notas personal sobre nuestras comidas, con fotos y valoraciones subjetivas. Las recomendaciones de las rutas siguen en cada ruta, con su precio orientativo y sus fuentes.</p>
+            <p>Esta página reúne los restaurantes que aparecen en las rutas y las fichas propias que se crean cuando visito uno y tomo notas. No es una guía para terceros: es un bloc de notas personal sobre nuestras comidas, con fotos y valoraciones subjetivas. Las recomendaciones de las rutas siguen en cada ruta, con su precio orientativo y sus fuentes. Los filtros de servicios y ámbito están en la pestaña Restaurantes.</p>
             <p><a href="declaracion.html">Lee la declaración sobre las valoraciones personales</a>.</p>
           </div>
           <ul class="resumen-explorador" aria-label="Resumen de restaurantes">
@@ -61,62 +61,30 @@
       </div>
     </section>
 
-    <section class="seccion fondo-suave" id="visitados" aria-labelledby="titulo-visitados-restaurantes">
+    <div class="barra-pestanas" id="pestanas-restaurantes">
       <div class="contenedor">
-        <div class="seccion-cabecera">
-          <p class="etiqueta">Notas propias</p>
-          <h2 id="titulo-visitados-restaurantes">Restaurantes visitados</h2>
-          <p>Aquí aparecen solo los restaurantes con una valoración propia publicada. La nota es la media de nuestras visitas y las fotos son propias. Si un restaurante todavía no está en esta lista, no hay una valoración nuestra publicada.</p>
+        <div class="pestanas" role="tablist" aria-label="Contenido de restaurantes">
+          <a class="pestana" id="tab-restaurantes" href="#restaurantes" role="tab" aria-selected="true" aria-controls="restaurantes">Restaurantes <span class="pestana-cuenta">24</span></a>
+          <a class="pestana" id="tab-visitados" href="#visitados" role="tab" aria-selected="false" aria-controls="visitados" tabindex="-1">Visitados <span class="pestana-cuenta">1</span></a>
         </div>
-        <ul class="rejilla-comer" id="lista-visitados-restaurantes" aria-label="Restaurantes visitados">
-<li class="tarjeta-comer tarjeta-restaurante" data-ficha-detalle="restaurantes/hokkaido-sushi.html" data-ambito="fuera" data-terraza="si" data-plaza="si" data-parque="no" data-pet="no" data-visitado="si" data-valoracion-propia="3.9" data-busqueda="hokkaido sushi valencia avinguda d arago 20 22 24 26 28 46021 valencia restaurante visitado en valencia la ficha parte de una valoracion propia y de los datos de openstreetmap consultados el 26 de diciembre de 2026 la terraza esta confirmada en las valoraciones propias visitado valoracion propia 3 9 terraza plaza peatonal fuera de ruta 10 20">
-              <div class="esmorzar-fotos">
-                <figure>
-                  <img src="assets/img/hokkaido-sushi-f8c922-3.jpg" alt="Ramen de pollo y Ramen de ternera" loading="lazy">
-                </figure>
-                <figure>
-                  <img src="assets/img/hokkaido-sushi-f8c922-4.jpg" alt="Gyozas de todos los tipos" loading="lazy">
-                </figure>
-              </div>
-              <p class="fotos-credito">Fotografías propias de Piña, 23 de diciembre de 2026.</p>
-                        <div class="comer-cabecera">
-                          <div class="comer-titulo">
-                            <h3>Hokkaido Sushi</h3>
-                          </div>
-                          <span class="insignia insignia-precio">10-20€</span>
-                        </div>
-                        <p class="comer-zona">Fuera de ruta · Avinguda d&#x27;Aragó, 20,22,24,26,28 (46021 València) · Valencia</p>
-                        <p class="bar-etiquetas" aria-label="Etiquetas del local">
-                          <span class="insignia insignia-visitado">Visitado</span>
-                          <span class="insignia insignia-valoracion-propia">Valoración propia · 3,9/5</span>
-                        </p>
-                        <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span><span class="insignia insignia-servicio">Plaza peatonal</span></p>
-                        <p class="esmorzar-desc">Restaurante visitado en Valencia. La ficha parte de una valoración propia y de los datos de OpenStreetMap consultados el 26 de diciembre de 2026. La terraza está confirmada en las valoraciones propias. </p>
-                        <p class="ficha-detalle-enlace"><a class="leer-mas" href="restaurantes/hokkaido-sushi.html">Leer más</a></p>
-                        <ul class="comer-datos">
-                          <li><strong>Dirección:</strong> Avinguda d&#x27;Aragó, 20,22,24,26,28 (46021 València)</li>
-                          <li><strong>Terraza:</strong> Sí, terraza cubierta según las valoraciones propias.</li>
-                          <li><strong>Plaza o parque infantil:</strong> Sí, vía peatonal o plaza a unos 94 m del punto consultado (OpenStreetMap, 26 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 26 de diciembre de 2026).</li>
-                          <li><strong>Precio orientativo:</strong> Orientativo, indicado en la valoración propia del 23 de diciembre de 2026: 10-20€. Confírmalo en el local.</li>
-                          <li><strong>Horario:</strong> Por confirmar: sin horario en OpenStreetMap.</li>
-                          <li><strong>Perros:</strong> Por confirmar: sin dato de admisión de perros en OpenStreetMap.</li>
-                        </ul>
-                        <p class="comer-enlaces"><a href="https://www.google.com/maps/search/?api=1&amp;query=39.470957%2C-0.357568" rel="noopener noreferrer">Google Maps</a> · <a href="https://www.openstreetmap.org/way/474866607" rel="noopener noreferrer">OpenStreetMap</a></p>
-                      
-              <p class="visita-ficha"><a href="#ficha-hokkaido-sushi">Abrir ficha completa en Restaurantes</a></p>
-            </li>
-        </ul>
       </div>
-    </section>
+    </div>
 
-    <section class="seccion" id="restaurantes-rutas" aria-labelledby="titulo-restaurantes-rutas">
+    <div class="panel-explorador fondo-suave" id="restaurantes" role="tabpanel" aria-labelledby="tab-restaurantes">
+      <span id="restaurantes-rutas" class="ancla-herencia" aria-hidden="true"></span>
       <div class="contenedor">
         <div class="seccion-cabecera">
           <p class="etiqueta">Directorio de las rutas</p>
           <h2 id="titulo-restaurantes-rutas">Restaurantes que aparecen en las rutas</h2>
           <p>Estos son los restaurantes con terraza que ya figuran en las trece rutas publicadas. Los datos de cada ficha vienen de la ruta correspondiente y de sus fuentes enlazadas. Cuando visitemos uno y publiquemos la valoración, su tarjeta pasará a Visitados y se creará una ficha detallada con nuestras fotos y notas. Usa los filtros para buscar por municipio, ámbito o presencia de parque o plaza peatonal.</p>
         </div>
-        <p class="nota-criterios">La plaza peatonal y el parque infantil se comprueban a menos de 100 m en línea recta con OpenStreetMap (consulta del 24 de diciembre de 2026). Los locales sin datos suficientes quedan como «No verificado» y no entran en el filtro. «Con parque o plaza peatonal» muestra los locales que tienen al menos uno de los dos.</p>
+        <ul class="criterios-bares" aria-label="Criterios de selección">
+          <li><strong>Terraza</strong><span>Terraza exterior confirmada en reseñas, guías gastronómicas o cartas.</span></li>
+          <li><strong>Plaza peatonal</strong><span>A menos de 100 m, medido en línea recta con OpenStreetMap.</span></li>
+          <li><strong>Parque infantil</strong><span>A menos de 100 m, medido en línea recta con OpenStreetMap.</span></li>
+          <li><strong>Precio orientativo</strong><span>Con fuente enlazada; si no consta, queda como «Por confirmar».</span></li>
+        </ul>
+        <p class="nota-criterios">La plaza peatonal y el parque infantil se comprueban a menos de 100 m en línea recta con OpenStreetMap (consulta del 24 de diciembre de 2026). Los locales sin datos suficientes quedan como «No verificado» y no entran en el filtro. «Con parque o plaza peatonal» muestra los locales que tienen al menos uno de los dos. Las valoraciones propias y las fotos se reúnen en la pestaña Visitados.</p>
         <div class="filtros-bares" role="group" aria-label="Filtrar restaurantes">
           <div class="filtro-campo filtro-busqueda">
             <label for="buscador-restaurantes">Buscar</label>
@@ -140,7 +108,7 @@
           </div>
           <button class="filtro filtro-limpiar" type="button" id="limpiar-restaurantes">Limpiar filtros</button>
         </div>
-        <p class="filtros-estado" id="restaurantes-estado" role="status" aria-live="polite">Mostrando 23 restaurantes.</p>
+        <p class="filtros-estado" id="restaurantes-estado" role="status" aria-live="polite">Mostrando 24 restaurantes.</p>
         <p class="premios-vacio" id="restaurantes-filtro-vacio" hidden>No hay restaurantes que cumplan todos los filtros. Prueba a quitar alguno o pulsa «Limpiar filtros».</p>
         <ul class="rejilla-comer" id="lista-restaurantes" aria-label="Restaurantes de las rutas">
           <li id="ficha-restaurante-marchena" class="tarjeta-comer tarjeta-restaurante" data-ambito="ruta" data-visitado="no" data-busqueda="restaurante marchena ctra. albufera, 15 · 46820 anna anna restaurante junto al lago de anna, con terraza amplia y ambiente tranquilo. prepara arroces por encargo, platos variados y un caldero de ajos tiernos con secreto iberico. tiene alternativas vegetarianas y sin gluten. terraza: si, terraza amplia junto al lago. precio: aproximadamente 20 € por persona. horario: miercoles a domingo, de 9:00 a 17:00. lunes y martes cerrado. perros: aceptan mascotas. reservas: recomendable reservar. telefono 613 27 18 98. capacidad de 500 personas, segun la ficha comarcal. la canal (ficha, horario y servicios) · ayuntamiento de anna (restauracion) · google maps" data-plaza="no" data-parque="no">
@@ -590,7 +558,56 @@
                       </li>
         </ul>
       </div>
-    </section>
+    </div>
+
+    <div class="panel-explorador" id="visitados" role="tabpanel" aria-labelledby="tab-visitados">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <p class="etiqueta">Notas propias</p>
+          <h2 id="titulo-visitados-restaurantes">Restaurantes visitados</h2>
+          <p>Aquí aparecen solo los restaurantes con una valoración propia publicada. La nota es la media de nuestras visitas y las fotos son propias. Si un restaurante todavía no está en esta lista, no hay una valoración nuestra publicada.</p>
+        </div>
+        <ul class="rejilla-comer" id="lista-visitados-restaurantes" aria-label="Restaurantes visitados">
+<li class="tarjeta-comer tarjeta-restaurante" data-ficha-detalle="restaurantes/hokkaido-sushi.html" data-ambito="fuera" data-terraza="si" data-plaza="si" data-parque="no" data-pet="no" data-visitado="si" data-valoracion-propia="3.9" data-busqueda="hokkaido sushi valencia avinguda d arago 20 22 24 26 28 46021 valencia restaurante visitado en valencia la ficha parte de una valoracion propia y de los datos de openstreetmap consultados el 26 de diciembre de 2026 la terraza esta confirmada en las valoraciones propias visitado valoracion propia 3 9 terraza plaza peatonal fuera de ruta 10 20">
+              <div class="esmorzar-fotos">
+                <figure>
+                  <img src="assets/img/hokkaido-sushi-f8c922-3.jpg" alt="Ramen de pollo y Ramen de ternera" loading="lazy">
+                </figure>
+                <figure>
+                  <img src="assets/img/hokkaido-sushi-f8c922-4.jpg" alt="Gyozas de todos los tipos" loading="lazy">
+                </figure>
+              </div>
+              <p class="fotos-credito">Fotografías propias de Piña, 23 de diciembre de 2026.</p>
+                        <div class="comer-cabecera">
+                          <div class="comer-titulo">
+                            <h3>Hokkaido Sushi</h3>
+                          </div>
+                          <span class="insignia insignia-precio">10-20€</span>
+                        </div>
+                        <p class="comer-zona">Fuera de ruta · Avinguda d&#x27;Aragó, 20,22,24,26,28 (46021 València) · Valencia</p>
+                        <p class="bar-etiquetas" aria-label="Etiquetas del local">
+                          <span class="insignia insignia-visitado">Visitado</span>
+                          <span class="insignia insignia-valoracion-propia">Valoración propia · 3,9/5</span>
+                        </p>
+                        <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span><span class="insignia insignia-servicio">Plaza peatonal</span></p>
+                        <p class="esmorzar-desc">Restaurante visitado en Valencia. La ficha parte de una valoración propia y de los datos de OpenStreetMap consultados el 26 de diciembre de 2026. La terraza está confirmada en las valoraciones propias. </p>
+                        <p class="ficha-detalle-enlace"><a class="leer-mas" href="restaurantes/hokkaido-sushi.html">Leer más</a></p>
+                        <ul class="comer-datos">
+                          <li><strong>Dirección:</strong> Avinguda d&#x27;Aragó, 20,22,24,26,28 (46021 València)</li>
+                          <li><strong>Terraza:</strong> Sí, terraza cubierta según las valoraciones propias.</li>
+                          <li><strong>Plaza o parque infantil:</strong> Sí, vía peatonal o plaza a unos 94 m del punto consultado (OpenStreetMap, 26 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 26 de diciembre de 2026).</li>
+                          <li><strong>Precio orientativo:</strong> Orientativo, indicado en la valoración propia del 23 de diciembre de 2026: 10-20€. Confírmalo en el local.</li>
+                          <li><strong>Horario:</strong> Por confirmar: sin horario en OpenStreetMap.</li>
+                          <li><strong>Perros:</strong> Por confirmar: sin dato de admisión de perros en OpenStreetMap.</li>
+                        </ul>
+                        <p class="comer-enlaces"><a href="https://www.google.com/maps/search/?api=1&amp;query=39.470957%2C-0.357568" rel="noopener noreferrer">Google Maps</a> · <a href="https://www.openstreetmap.org/way/474866607" rel="noopener noreferrer">OpenStreetMap</a></p>
+                      
+              <p class="visita-ficha"><a href="#ficha-hokkaido-sushi">Abrir ficha completa en Restaurantes</a></p>
+            </li>
+        </ul>
+        <p class="acciones-rutas-bares"><a class="boton" href="#restaurantes">Ver los 24 restaurantes y filtros</a> <a class="boton boton-secundario" href="index.html#rutas">Ver las trece rutas</a></p>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">

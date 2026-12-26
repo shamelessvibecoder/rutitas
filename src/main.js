@@ -472,8 +472,10 @@
     actualizarRestaurantes();
   }
 
-  var barraPestanas = document.getElementById("pestanas-esmorzar");
-  if (barraPestanas) {
+  var barrasPestanas = Array.prototype.slice.call(
+    document.querySelectorAll(".barra-pestanas")
+  );
+  barrasPestanas.forEach(function (barraPestanas) {
     var pestanas = Array.prototype.slice.call(
       barraPestanas.querySelectorAll('[role="tab"]')
     );
@@ -482,6 +484,10 @@
         return document.getElementById(pestana.getAttribute("aria-controls"));
       })
       .filter(Boolean);
+    if (!pestanas.length || !paneles.length) {
+      return;
+    }
+    var panelInicial = paneles[0];
 
     var panelDePestana = function (pestana) {
       return document.getElementById(pestana.getAttribute("aria-controls"));
@@ -548,7 +554,7 @@
       var destino = resolverHash(window.location.hash);
       if (!destino) {
         if (inicial) {
-          activarPanel(document.getElementById("bares"));
+          activarPanel(panelInicial);
         }
         return;
       }
@@ -616,7 +622,7 @@
     });
 
     irAlHash(true);
-  }
+  });
 
   var calendario = document.getElementById("calendario-ferias");
   if (calendario) {
