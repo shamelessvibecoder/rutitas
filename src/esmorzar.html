@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Shameless Vibecoder">
-  <title>«Esmorzar» valenciano: 26 bares y 126 premios con filtros — Rutitas</title>
-  <meta name="description" content="Guía de «esmorzar» en las diecisiete rutas desde Sueca: 26 bares con filtros, 2 visitados con notas propias y 126 fichas premiadas.">
+  <title>«Esmorzar» valenciano: 28 bares y 126 premios con filtros — Rutitas</title>
+  <meta name="description" content="Guía de «esmorzar» en las veinte rutas desde Sueca: 28 bares con filtros, 2 visitados con notas propias y 126 fichas premiadas.">
   <meta name="theme-color" content="#F3EBDA">
   <link rel="stylesheet" href="styles.css?v=20261226-1">
   <script src="main.js?v=20261226-1" defer></script>
@@ -49,13 +49,13 @@
           <div class="seccion-cabecera">
             <p class="etiqueta">Guía de «esmorzar»</p>
             <h1 id="titulo-esmorzar">«Esmorzar» valenciano: terraza, plaza y cremaet</h1>
-            <p>Guía de bares para «esmorzar» en las diecisiete rutas desde Sueca y en municipios sin ruta publicada. Reúne 26 bares comprobados, 2 visitados con notas propias y 126 fichas premiadas con Cacau d'Or y mejor cremaet tradicional. Los filtros de servicios, premio, año, distancia y ruta están en las pestañas.</p>
+            <p>Guía de bares para «esmorzar» en las veinte rutas desde Sueca y en municipios sin ruta publicada. Reúne 28 bares comprobados, 2 visitados con notas propias y 126 fichas premiadas con Cacau d'Or y mejor cremaet tradicional. Los filtros de servicios, premio, año, distancia y ruta están en las pestañas.</p>
             <p class="nota-origen"><strong>Qué es el «esmorzar».</strong> Es la comida de media mañana en tierras valencianas, distinta del desayuno y de la comida del mediodía. En castellano se llama almuerzo. La palabra viene del latín vulgar <em>admordium</em>, derivado de <em>admordere</em> («morder un poco, empezar a comer»).</p>
           </div>
           <ul class="resumen-explorador" aria-label="Resumen de la guía">
             <li><strong>26</strong><span>bares seleccionados</span></li>
             <li><strong>2</strong><span>bares visitados</span></li>
-            <li><strong>17</strong><span>rutas con bar</span></li>
+            <li><strong>20</strong><span>rutas con bar</span></li>
             <li><strong>126</strong><span>fichas premiadas</span></li>
           </ul>
         </div>
@@ -67,7 +67,7 @@
         <div class="pestanas" role="tablist" aria-label="Contenido de la guía">
           <a class="pestana" id="tab-bares" href="#bares" role="tab" aria-selected="true" aria-controls="bares">Bares <span class="pestana-cuenta">26</span></a>
           <a class="pestana" id="tab-visitados" href="#visitados" role="tab" aria-selected="false" aria-controls="visitados" tabindex="-1">Visitados <span class="pestana-cuenta">2</span></a>
-          <a class="pestana" id="tab-rutas" href="#rutas" role="tab" aria-selected="false" aria-controls="rutas" tabindex="-1">Rutas <span class="pestana-cuenta">17</span></a>
+          <a class="pestana" id="tab-rutas" href="#rutas" role="tab" aria-selected="false" aria-controls="rutas" tabindex="-1">Rutas <span class="pestana-cuenta">20</span></a>
           <a class="pestana" id="tab-premiados" href="#premiados" role="tab" aria-selected="false" aria-controls="premiados" tabindex="-1">Premiados <span class="pestana-cuenta">126</span></a>
         </div>
       </div>
@@ -77,9 +77,9 @@
       <span id="seleccion-esmorzar" class="ancla-herencia" aria-hidden="true"></span>
       <div class="contenedor">
         <div class="seccion-cabecera">
-          <p class="etiqueta">26 bares comprobados</p>
+          <p class="etiqueta">28 bares comprobados</p>
           <h2 id="titulo-bares">Bares para «esmorzar» con terraza, plaza o cremaet</h2>
-          <p>Dieciséis bares cubren las diecisiete rutas y diez más completan la lista en municipios sin ruta. Todos tienen terraza confirmada, salvo Cal Carrero, que se incluye por su cremaet y su premio a la trayectoria. Usa los filtros para combinar servicios y ámbito. Los locales donde hemos parado se reúnen en la pestaña Visitados.</p>
+          <p>Veinte bares cubren las veinte rutas y ocho más completan la lista en municipios sin ruta. Todos tienen terraza confirmada, salvo Cal Carrero, que se incluye por su cremaet y su premio a la trayectoria. Usa los filtros para combinar servicios y ámbito. Los locales donde hemos parado se reúnen en la pestaña Visitados.</p>
         </div>
         <ul class="criterios-bares" aria-label="Criterios de selección">
           <li><strong>Terraza</strong><span>Terraza exterior confirmada en reseñas, guías gastronómicas o cartas.</span></li>
@@ -114,7 +114,7 @@
           </div>
           <button class="filtro filtro-limpiar" type="button" id="limpiar-bares">Limpiar filtros</button>
         </div>
-        <p class="filtros-estado" id="bares-estado" role="status" aria-live="polite">Mostrando 26 bares.</p>
+        <p class="filtros-estado" id="bares-estado" role="status" aria-live="polite">Mostrando 28 bares.</p>
         <p class="premios-vacio" id="bares-vacio" hidden>No hay bares que cumplan todos los filtros. Prueba a quitar alguno o pulsa «Limpiar filtros».</p>
         <ul class="rejilla-comer" id="lista-bares" aria-label="Bares para «esmorzar»">
             <li id="ficha-bar-espana" class="tarjeta-comer tarjeta-esmorzar" data-ambito="ruta" data-terraza="si" data-plaza="si" data-parque="no" data-pet="si" data-cremaet="si" data-busqueda="bar espana 4 5 5 50 resenas google sluurpy 5 jun 2025 7 10 50 ruta albufera carrer de sant cristofol 4 sueca terraza plaza peatonal pet friendly cremaet bar de barrio con terraza exterior menu del dia y esmorzar los viernes de mercado es punto de encuentro para esmorzar la carta incluye bocadillos platos combinados y tapas terraza si terraza exterior ficha de sluurpy y resenas de clientes plaza o parque infantil si la direccion esta junto a la placa de l ajuntament y el carrer del mercat peatonales el borde de la zona peatonal queda a unos 45 55 m osm no hay parque infantil verificado a menos de 100 m precio orientativo esmorzar con bebida de 7 a 8 segun tamano resenas de 2023 y 10 50 con bebida en una resena de 2026 el cremaet en el esmorzar popular puede costar 1 mas cremaet si el cremaet esta bien valorado en las resenas con suplemento de 1 en el esmorzar popular perros si admiten perros en la terraza segun las resenas recogidas por localitybiz confirma las normas del local sluurpy resenas gastroranking resenas google maps localitybiz resenas bar espana ruta terraza plaza peatonal pet friendly cremaet">
@@ -769,7 +769,7 @@
               </ul>
               <p class="comer-enlaces"><a href="https://restaurantes-cerca-de-mi.es/f/bar-puerta-de-alcala-200577/" rel="noopener noreferrer">Restaurantes cerca de mí (reseñas, precio y horario)</a> · <a href="https://localitybiz.es/24251854/bar-puerta-de-alcal%C3%A1-requena" rel="noopener noreferrer">Localitybiz (reseñas)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar+Puerta+de+Alcal%C3%A1+Calle+Desv%C3%ADo+Carretera+46+Requena" rel="noopener noreferrer">Google Maps</a></p>
             </li>
-            <li id="ficha-bar-el-casino" class="tarjeta-comer tarjeta-esmorzar" data-ambito="fuera" data-terraza="si" data-plaza="si" data-parque="si" data-pet="no" data-cremaet="si" data-busqueda="bar el casino 4 5 5 213 resenas google ficha del local 16 dic 2026 fuera de ruta placa de la beata ines 12 benicull de xuquer terraza plaza peatonal parque infantil cremaet bar de esmorzar en la plaza de la beata ines de benicull de xuquer tambien aparece como bar casa de la cultura prepara bocadillos como el de caballo con ajetes y el bacalao rebozado las resenas destacan la terraza con aspersores el cremaet de ron y la atencion terraza si terraza exterior frente a la plaza con aspersores segun resenas de clientes recogidas por eso piniones 2020 plaza o parque infantil si la placa de la beata ines es peatonal y queda a unos 8 m del local hay un parque infantil a unos 82 m osm 26 de diciembre de 2026 precio orientativo por confirmar las fuentes consultadas no publican carta actual una resena de 2023 recogida por eso piniones cita un almuerzo de 7 50 confirma el precio en el local cremaet si varias resenas de clientes citan el cremaet de ron y lo recomiendan horario lunes a jueves de 7 00 a 14 00 viernes de 7 00 a 14 00 y de 19 30 a 0 30 sabado de 8 00 a 14 00 y de 19 30 a 0 30 domingo de 8 00 a 14 00 ficha de google maps 16 de diciembre de 2026 telefono 962 490 312 722 723 965 perros no consta en las fuentes consultadas pregunta antes de ir eso piniones resenas ayuntamiento de benicull direccion telefono google maps bar el casino fuera terraza plaza peatonal parque infantil cremaet">
+            <li id="ficha-bar-el-casino" class="tarjeta-comer tarjeta-esmorzar" data-ambito="ruta" data-terraza="si" data-plaza="si" data-parque="si" data-pet="no" data-cremaet="si" data-busqueda="bar el casino 4 5 5 213 resenas google ficha del local 16 dic 2026 ruta benicull polinya y albalat placa de la beata ines 12 benicull de xuquer terraza plaza peatonal parque infantil cremaet bar de esmorzar en la plaza de la beata ines de benicull de xuquer tambien aparece como bar casa de la cultura prepara bocadillos como el de caballo con ajetes y el bacalao rebozado las resenas destacan la terraza con aspersores el cremaet de ron y la atencion terraza si terraza exterior frente a la plaza con aspersores segun resenas de clientes recogidas por eso piniones 2020 plaza o parque infantil si la placa de la beata ines es peatonal y queda a unos 8 m del local hay un parque infantil a unos 82 m osm 26 de diciembre de 2026 precio orientativo por confirmar las fuentes consultadas no publican carta actual una resena de 2023 recogida por eso piniones cita un almuerzo de 7 50 confirma el precio en el local cremaet si varias resenas de clientes citan el cremaet de ron y lo recomiendan horario lunes a jueves de 7 00 a 14 00 viernes de 7 00 a 14 00 y de 19 30 a 0 30 sabado de 8 00 a 14 00 y de 19 30 a 0 30 domingo de 8 00 a 14 00 ficha de google maps 16 de diciembre de 2026 telefono 962 490 312 722 723 965 perros no consta en las fuentes consultadas pregunta antes de ir eso piniones resenas ayuntamiento de benicull direccion telefono google maps bar el casino fuera terraza plaza peatonal parque infantil cremaet">
               <div class="comer-cabecera">
                 <div class="comer-titulo">
                   <h3>Bar El Casino</h3>
@@ -785,7 +785,7 @@
                 </div>
                 <span class="insignia insignia-precio">Por confirmar</span>
               </div>
-              <p class="comer-zona">Fuera de ruta · Plaça de la Beata Inés, 12 · Benicull de Xúquer</p>
+              <p class="comer-zona">Ruta Benicull, Polinyà y Albalat · Plaça de la Beata Inés, 12 · Benicull de Xúquer</p>
               <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span><span class="insignia insignia-servicio">Plaza peatonal</span><span class="insignia insignia-servicio">Parque infantil &lt;100 m</span><span class="insignia insignia-servicio">Cremaet</span></p>
               <p class="esmorzar-desc">Bar de «esmorzar» en la plaza de la Beata Inés, en Benicull de Xúquer. Prepara bocadillos como el de caballo con ajetes y el bacalao rebozado; las reseñas destacan la terraza con aspersores, el cremaet de ron y la atención. En algunas guías aparece como Bar Casa de la Cultura, con la misma dirección y teléfono.</p>
               <ul class="comer-datos">
@@ -798,7 +798,7 @@
               </ul>
               <p class="comer-enlaces"><a href="https://esopiniones.com/valencia/bar-casa-de-la-cultura-448576" rel="noopener noreferrer">Eso Piniones (reseñas)</a> · <a href="https://www.beniculldexuquer.es/pagina/menjar" rel="noopener noreferrer">Ayuntamiento de Benicull (dirección y teléfono)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar+El+Casino+Plaza+Beata+In%C3%A9s+12+Benicull+de+X%C3%BAquer" rel="noopener noreferrer">Google Maps</a></p>
             </li>
-            <li id="ficha-la-llimoneria" class="tarjeta-comer tarjeta-esmorzar" data-ambito="fuera" data-terraza="si" data-plaza="si" data-parque="no" data-pet="si" data-cremaet="si" data-busqueda="la llimoneria 4 7 5 35 resenas google la margot 26 dic 2026 fuera de ruta carrer cervantes 9 polinya de xuquer terraza plaza peatonal pet friendly cremaet bar de esmorzar y braseria en polinya de xuquer en el antiguo espacio de la fabrica de gaseosas la flor del jucar prepara carnes y embutidos a la brasa con pa torraet ofrece terraza exterior y admite perros las resenas citan el cremaet terraza si terraza exterior segun la margot el directorio gratuito y resenas de clientes plaza o parque infantil si la placa de l ajuntament es peatonal y queda a unos 64 m del local la placa major tambien peatonal queda a unos 80 m osm 26 de diciembre de 2026 no consta parque infantil a menos de 100 m precio orientativo por confirmar las fuentes consultadas no publican carta de esmorzar las resenas destacan la relacion calidad precio confirma el precio en el local cremaet si resenas de clientes recogidas por map24 y la margot citan el cremaet y el carajillo cremaet horario lunes a jueves de 8 00 a 13 00 y de 17 00 a 21 00 viernes de 8 00 a 13 00 y de 17 00 a 23 30 sabado de 8 00 a 21 00 domingo cerrado la margot y cylex actualizado el 3 de julio de 2026 telefono 662 487 594 perros si se admiten perros segun el directorio gratuito y la ficha de google maps confirma las normas del local la margot resenas map24 resenas directorio gratuito servicios google maps la llimoneria fuera terraza plaza peatonal pet friendly cremaet">
+            <li id="ficha-la-llimoneria" class="tarjeta-comer tarjeta-esmorzar" data-ambito="ruta" data-terraza="si" data-plaza="si" data-parque="no" data-pet="si" data-cremaet="si" data-busqueda="la llimoneria 4 7 5 35 resenas google la margot 26 dic 2026 ruta benicull polinya y albalat carrer cervantes 9 polinya de xuquer terraza plaza peatonal pet friendly cremaet bar de esmorzar y braseria en polinya de xuquer en el antiguo espacio de la fabrica de gaseosas la flor del jucar prepara carnes y embutidos a la brasa con pa torraet ofrece terraza exterior y admite perros las resenas citan el cremaet terraza si terraza exterior segun la margot el directorio gratuito y resenas de clientes plaza o parque infantil si la placa de l ajuntament es peatonal y queda a unos 64 m del local la placa major tambien peatonal queda a unos 80 m osm 26 de diciembre de 2026 no consta parque infantil a menos de 100 m precio orientativo por confirmar las fuentes consultadas no publican carta de esmorzar las resenas destacan la relacion calidad precio confirma el precio en el local cremaet si resenas de clientes recogidas por map24 y la margot citan el cremaet y el carajillo cremaet horario lunes a jueves de 8 00 a 13 00 y de 17 00 a 21 00 viernes de 8 00 a 13 00 y de 17 00 a 23 30 sabado de 8 00 a 21 00 domingo cerrado la margot y cylex actualizado el 3 de julio de 2026 telefono 662 487 594 perros si se admiten perros segun el directorio gratuito y la ficha de google maps confirma las normas del local la margot resenas map24 resenas directorio gratuito servicios google maps la llimoneria fuera terraza plaza peatonal pet friendly cremaet">
               <div class="comer-cabecera">
                 <div class="comer-titulo">
                   <h3>La Llimoneria</h3>
@@ -814,7 +814,7 @@
                 </div>
                 <span class="insignia insignia-precio">Por confirmar</span>
               </div>
-              <p class="comer-zona">Fuera de ruta · Carrer Cervantes, 9 · Polinyà de Xúquer</p>
+              <p class="comer-zona">Ruta Benicull, Polinyà y Albalat · Carrer Cervantes, 9 · Polinyà de Xúquer</p>
               <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span><span class="insignia insignia-servicio">Plaza peatonal</span><span class="insignia insignia-servicio">Pet Friendly</span><span class="insignia insignia-servicio">Cremaet</span></p>
               <p class="esmorzar-desc">Bar de «esmorzar» y brasería en Polinyà de Xúquer, en el antiguo espacio de la fábrica de gaseosas La Flor del Júcar. Prepara carnes y embutidos a la brasa con pa torraet, ofrece terraza exterior y admite perros; las reseñas citan el cremaet.</p>
               <ul class="comer-datos">
@@ -826,6 +826,44 @@
                 <li><strong>Perros:</strong> Sí, se admiten perros según el directorio gratuito y la ficha de Google Maps; confirma las normas del local.</li>
               </ul>
               <p class="comer-enlaces"><a href="https://www.lamargot.es/la-llimoneria-en-polinya-de-xuquer-provincia-de-valencia-valencia/" rel="noopener noreferrer">La Margot (reseñas y horario)</a> · <a href="https://map24.es/1/valencian-community/521660" rel="noopener noreferrer">Map24 (reseñas)</a> · <a href="https://fontanero.directoriogratis.es/la-llimoneria/" rel="noopener noreferrer">Directorio Gratis (terraza y servicios)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Llimoneria+Carrer+Cervantes+9+Poliny%C3%A0+de+X%C3%BAquer" rel="noopener noreferrer">Google Maps</a></p>
+            </li>
+            <li id="ficha-bar-polideportivo-almussafes" class="tarjeta-comer tarjeta-esmorzar" data-ambito="ruta" data-terraza="si" data-plaza="no" data-parque="no" data-pet="no" data-cremaet="si" data-busqueda="bar polideportivo almussafes 4 4 5 4191 resenas sluurpy ruta sollana y almussafes ronda antoni ludena almussafes terraza cremaet bar de esmorzar y restaurante junto a las piscinas municipales con terraza amplia y aparcamiento prepara bocadillos, almuerzos, hamburguesas y platos terraza si terraza exterior junto al parque y las piscinas plaza o parque infantil no verificado a menos de 100 m en esta revision precio orientativo de 7 a 20 euros segun resenas un menu de mediodia se ha citado por 7 u 8 euros y los almuerzos suelen salir por 5 a 7 euros confirma el precio actual cremaet si una resena de 2023 lo cita entre los buenos cremaets perros una resena de 2023 menciona ir con un pequeno animal de compania; no publica limite de tamano ni norma para perros grandes confirma al llegar telefono 960 65 73 27 sluurpy google maps">
+              <div class="comer-cabecera">
+                <div class="comer-titulo">
+                  <h3>Bar Polideportivo Almussafes</h3>
+                </div>
+                <span class="insignia insignia-precio">7–20 €</span>
+              </div>
+              <p class="comer-zona">Ruta Sollana y Almussafes · Ronda Antoni Ludeña · Almussafes</p>
+              <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span><span class="insignia insignia-servicio">Cremaet</span></p>
+              <p class="esmorzar-desc">Bar de «esmorzar» y restaurante junto a las piscinas municipales, con terraza amplia y aparcamiento. Prepara bocadillos, almuerzos, hamburguesas y platos; una reseña de 2023 cita el cremaet.</p>
+              <ul class="comer-datos">
+                <li><strong>Terraza:</strong> Sí, terraza exterior junto al parque y las piscinas.</li>
+                <li><strong>Plaza o parque infantil:</strong> No verificado a menos de 100 m en esta revisión.</li>
+                <li><strong>Precio orientativo:</strong> De 7 a 20 € según las reseñas; un menú de mediodía se ha citado por 7–8 € y los almuerzos suelen salir por 5–7 €. Confirma el precio actual.</li>
+                <li><strong>Cremaet:</strong> Sí, una reseña de 2023 lo cita entre los «buenos cremaets».</li>
+                <li><strong>Perros:</strong> Una reseña de 2023 menciona ir con un pequeño animal de compañía; no publica límite de tamaño ni norma para perros grandes. Confirma al llegar.</li>
+              </ul>
+              <p class="comer-enlaces"><a href="https://www.sluurpy.es/almussafes/restaurant/1935962/bar-polideportivo-almussafes" rel="noopener noreferrer">Sluurpy (precio, terraza y reseñas)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar+Polideportivo+Almussafes" rel="noopener noreferrer">Google Maps</a></p>
+            </li>
+            <li id="ficha-bar-la-creu" class="tarjeta-comer tarjeta-esmorzar" data-ambito="ruta" data-terraza="si" data-plaza="no" data-parque="no" data-pet="no" data-cremaet="no" data-busqueda="bar la creu ruta riola fortaleny llauri y favara carrer del caminas 1 fortaleny terraza bar y cafeteria de pueblo con terraza amplia, cervezas, cafes y algun plato sencillo tiene futbolin y diana terraza si terraza amplia plaza o parque infantil no verificado a menos de 100 m en esta revision precio orientativo de 1 a 10 euros por persona cremaet no confirmado en las fuentes consultadas; pregunta al pedir perros no consta admision publicada; pregunta al llegar telefono 691 90 11 83 sluurpy google maps">
+              <div class="comer-cabecera">
+                <div class="comer-titulo">
+                  <h3>Bar La Creu</h3>
+                </div>
+                <span class="insignia insignia-precio">1–10 €</span>
+              </div>
+              <p class="comer-zona">Ruta Riola, Fortaleny, Llaurí y Favara · Carrer del Caminàs, 1 · Fortaleny</p>
+              <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span></p>
+              <p class="esmorzar-desc">Bar y cafetería de pueblo con terraza amplia, cervezas, cafés y algún plato sencillo. Tiene futbolín y diana; el precio es económico. Teléfono: 691 90 11 83.</p>
+              <ul class="comer-datos">
+                <li><strong>Terraza:</strong> Sí, terraza amplia.</li>
+                <li><strong>Plaza o parque infantil:</strong> No verificado a menos de 100 m en esta revisión.</li>
+                <li><strong>Precio orientativo:</strong> De 1 a 10 € por persona según Distinto Restaurante.</li>
+                <li><strong>Cremaet:</strong> No confirmado en las fuentes consultadas; pregunta al pedir.</li>
+                <li><strong>Perros:</strong> No consta admisión publicada en las fuentes consultadas. Pregunta al llegar.</li>
+              </ul>
+              <p class="comer-enlaces"><a href="https://www.sluurpy.es/fortaleny/restaurant/9145563/bar-terraza-la-creu" rel="noopener noreferrer">Sluurpy (dirección y teléfono)</a> · <a href="https://www.distintorestaurante.es/la-creu/" rel="noopener noreferrer">Distinto Restaurante (reseñas y precio)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar+La+Creu+Fortaleny" rel="noopener noreferrer">Google Maps</a></p>
             </li>
         </ul>
       </div>
@@ -921,7 +959,7 @@
               <p class="visita-ficha"><a href="#ficha-restaurante-bravo">Abrir ficha completa en Bares</a></p>
             </li>
         </ul>
-        <p class="acciones-rutas-bares"><a class="boton" href="#bares">Ver los 26 bares y filtros</a> <a class="boton boton-secundario" href="index.html#rutas">Ver las diecisiete rutas</a></p>
+        <p class="acciones-rutas-bares"><a class="boton" href="#bares">Ver los 28 bares y filtros</a> <a class="boton boton-secundario" href="index.html#rutas">Ver las veinte rutas</a></p>
       </div>
     </div>
 
@@ -929,9 +967,9 @@
       <span id="rutas-esmorzar" class="ancla-herencia" aria-hidden="true"></span>
       <div class="contenedor">
         <div class="seccion-cabecera">
-          <p class="etiqueta">17 rutas</p>
-          <h2 id="titulo-rutas-esmorzar">Los bares de las diecisiete rutas</h2>
-          <p>Cada ruta tiene su propia sección de «esmorzar» con precios orientativos, terraza, cremaet y enlaces a Google Maps. Aquí están las diecisiete fichas de los bares que cubren las rutas publicadas. En el texto de cada bloque se citan los demás bares de la ruta y se enlaza a su página.</p>
+          <p class="etiqueta">20 rutas</p>
+          <h2 id="titulo-rutas-esmorzar">Los bares de las veinte rutas</h2>
+          <p>Cada ruta tiene su propia sección de «esmorzar» con precios orientativos, terraza, cremaet y enlaces a Google Maps. Aquí están las fichas de los bares que cubren las veinte rutas publicadas. En el texto de cada bloque se citan los demás bares de la ruta y se enlaza a su página.</p>
         </div>
 
         <section class="ruta-bares-bloque" aria-labelledby="ruta-bares-albufera">
@@ -1515,7 +1553,129 @@
           </ul>
         </section>
 
-        <p class="acciones-rutas-bares"><a class="boton" href="#bares">Ver los 26 bares y filtros</a> <a class="boton boton-secundario" href="index.html#rutas">Ver las diecisiete rutas</a></p>
+        <section class="ruta-bares-bloque" aria-labelledby="ruta-bares-sollana-almussafes">
+          <div class="ruta-bares-cabecera">
+            <h3 id="ruta-bares-sollana-almussafes"><a href="rutas/sollana-almussafes.html#esmorzar">Sollana y Almussafes</a></h3>
+            <p>Bar Polideportivo Almussafes, junto a las piscinas, con terraza, menú y cremaet.</p>
+          </div>
+          <ul class="rejilla-comer">
+            <li class="tarjeta-comer tarjeta-esmorzar" data-ambito="ruta" data-terraza="si" data-plaza="no" data-parque="no" data-pet="no" data-cremaet="si" data-busqueda="bar polideportivo almussafes 4 4 5 4191 resenas sluurpy ruta sollana y almussafes ronda antoni ludena almussafes terraza cremaet bar de esmorzar y restaurante junto a las piscinas municipales con terraza amplia y aparcamiento prepara bocadillos, almuerzos, hamburguesas y platos terraza si terraza exterior junto al parque y las piscinas plaza o parque infantil no verificado a menos de 100 m en esta revision precio orientativo de 7 a 20 euros segun resenas un menu de mediodia se ha citado por 7 u 8 euros y los almuerzos suelen salir por 5 a 7 euros confirma el precio actual cremaet si una resena de 2023 lo cita entre los buenos cremaets perros una resena de 2023 menciona ir con un pequeno animal de compania; no publica limite de tamano ni norma para perros grandes confirma al llegar telefono 960 65 73 27 sluurpy google maps">
+              <div class="comer-cabecera">
+                <div class="comer-titulo">
+                  <h3>Bar Polideportivo Almussafes</h3>
+                </div>
+                <span class="insignia insignia-precio">7–20 €</span>
+              </div>
+              <p class="comer-zona">Ruta <a href="rutas/sollana-almussafes.html#esmorzar">Sollana y Almussafes</a> · Ronda Antoni Ludeña · Almussafes</p>
+              <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span><span class="insignia insignia-servicio">Cremaet</span></p>
+              <p class="esmorzar-desc">Bar de «esmorzar» y restaurante junto a las piscinas municipales, con terraza amplia y aparcamiento. Prepara bocadillos, almuerzos, hamburguesas y platos; una reseña de 2023 cita el cremaet.</p>
+              <ul class="comer-datos">
+                <li><strong>Terraza:</strong> Sí, terraza exterior junto al parque y las piscinas.</li>
+                <li><strong>Plaza o parque infantil:</strong> No verificado a menos de 100 m en esta revisión.</li>
+                <li><strong>Precio orientativo:</strong> De 7 a 20 € según las reseñas; un menú de mediodía se ha citado por 7–8 € y los almuerzos suelen salir por 5–7 €. Confirma el precio actual.</li>
+                <li><strong>Cremaet:</strong> Sí, una reseña de 2023 lo cita entre los «buenos cremaets».</li>
+                <li><strong>Perros:</strong> Una reseña de 2023 menciona ir con un pequeño animal de compañía; no publica límite de tamaño ni norma para perros grandes. Confirma al llegar.</li>
+              </ul>
+              <p class="comer-enlaces"><a href="https://www.sluurpy.es/almussafes/restaurant/1935962/bar-polideportivo-almussafes" rel="noopener noreferrer">Sluurpy (precio, terraza y reseñas)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar+Polideportivo+Almussafes" rel="noopener noreferrer">Google Maps</a></p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="ruta-bares-bloque" aria-labelledby="ruta-bares-benicull-polinya-albalat">
+          <div class="ruta-bares-cabecera">
+            <h3 id="ruta-bares-benicull-polinya-albalat"><a href="rutas/benicull-polinya-albalat.html#esmorzar">Benicull, Polinyà y Albalat</a></h3>
+            <p>Bar El Casino en Benicull y La Llimoneria en Polinyà, con terraza y cremaet; La Llimoneria admite perros.</p>
+          </div>
+          <ul class="rejilla-comer">
+            <li class="tarjeta-comer tarjeta-esmorzar" data-ambito="ruta" data-terraza="si" data-plaza="si" data-parque="si" data-pet="no" data-cremaet="si" data-busqueda="bar el casino 4 5 5 213 resenas google ficha del local 16 dic 2026 ruta benicull polinya y albalat placa de la beata ines 12 benicull de xuquer terraza plaza peatonal parque infantil cremaet bar de esmorzar en la plaza de la beata ines de benicull de xuquer tambien aparece como bar casa de la cultura prepara bocadillos como el de caballo con ajetes y el bacalao rebozado las resenas destacan la terraza con aspersores el cremaet de ron y la atencion terraza si terraza exterior frente a la plaza con aspersores segun resenas de clientes recogidas por eso piniones 2020 plaza o parque infantil si la placa de la beata ines es peatonal y queda a unos 8 m del local hay un parque infantil a unos 82 m osm 26 de diciembre de 2026 precio orientativo por confirmar las fuentes consultadas no publican carta actual una resena de 2023 recogida por eso piniones cita un almuerzo de 7 50 confirma el precio en el local cremaet si varias resenas de clientes citan el cremaet de ron y lo recomiendan horario lunes a jueves de 7 00 a 14 00 viernes de 7 00 a 14 00 y de 19 30 a 0 30 sabado de 8 00 a 14 00 y de 19 30 a 0 30 domingo de 8 00 a 14 00 ficha de google maps 16 de diciembre de 2026 telefono 962 490 312 722 723 965 perros no consta en las fuentes consultadas pregunta antes de ir eso piniones resenas ayuntamiento de benicull direccion telefono google maps bar el casino fuera terraza plaza peatonal parque infantil cremaet">
+              <div class="comer-cabecera">
+                <div class="comer-titulo">
+                  <h3>Bar El Casino</h3>
+                  <div class="valoracion-bloque">
+                    <a class="valoracion" href="https://www.google.com/maps/search/?api=1&amp;query=Bar+El+Casino+Plaza+Beata+In%C3%A9s+12+Benicull+de+X%C3%BAquer" rel="noopener noreferrer" title="Google: 4,5 sobre 5 con 213 reseñas. Ficha consultada el 26 de diciembre de 2026." aria-label="Valoración media de Google: 4,5 sobre 5, 213 reseñas. Ficha consultada el 26 de diciembre de 2026.">
+                      <svg class="valoracion-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5L2.6 9.3l6.5-.9L12 2.5z"/></svg>
+                      <span class="valoracion-nota">4,5</span>
+                      <span class="valoracion-sobre" aria-hidden="true">/5</span>
+                      <span class="valoracion-resenas">213 reseñas</span>
+                    </a>
+                    <span class="valoracion-fuente">Google · ficha del local, 16 dic 2026</span>
+                  </div>
+                </div>
+                <span class="insignia insignia-precio">Por confirmar</span>
+              </div>
+              <p class="comer-zona">Ruta <a href="rutas/benicull-polinya-albalat.html#esmorzar">Benicull, Polinyà y Albalat</a> · Plaça de la Beata Inés, 12 · Benicull de Xúquer</p>
+              <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span><span class="insignia insignia-servicio">Plaza peatonal</span><span class="insignia insignia-servicio">Parque infantil &lt;100 m</span><span class="insignia insignia-servicio">Cremaet</span></p>
+              <p class="esmorzar-desc">Bar de «esmorzar» en la plaza de la Beata Inés, en Benicull de Xúquer. Prepara bocadillos como el de caballo con ajetes y el bacalao rebozado; las reseñas destacan la terraza con aspersores, el cremaet de ron y la atención. En algunas guías aparece como Bar Casa de la Cultura, con la misma dirección y teléfono.</p>
+              <ul class="comer-datos">
+                <li><strong>Terraza:</strong> Sí, terraza exterior frente a la plaza con aspersores, según reseñas de clientes recogidas por Eso Piniones (2020).</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí: la Plaça de la Beata Inés es peatonal y queda a unos 8 m del local; hay un parque infantil a unos 82 m (OpenStreetMap, 26 de diciembre de 2026).</li>
+                <li><strong>Precio orientativo:</strong> Por confirmar: las fuentes consultadas no publican carta actual. Una reseña de 2023 recogida por Eso Piniones cita un almuerzo de 7,50 €; confirma el precio en el local.</li>
+                <li><strong>Cremaet:</strong> Sí, varias reseñas de clientes citan el cremaet de ron y lo recomiendan (Eso Piniones).</li>
+                <li><strong>Horario:</strong> Lunes a jueves de 7:00 a 14:00; viernes de 7:00 a 14:00 y de 19:30 a 0:30; sábado de 8:00 a 14:00 y de 19:30 a 0:30; domingo de 8:00 a 14:00 (ficha de Google Maps, 16 de diciembre de 2026). Confírmalo antes de ir. Teléfono: 962 490 312 o 722 723 965.</li>
+                <li><strong>Perros:</strong> No consta en las fuentes consultadas; pregunta antes de ir.</li>
+              </ul>
+              <p class="comer-enlaces"><a href="https://esopiniones.com/valencia/bar-casa-de-la-cultura-448576" rel="noopener noreferrer">Eso Piniones (reseñas)</a> · <a href="https://www.beniculldexuquer.es/pagina/menjar" rel="noopener noreferrer">Ayuntamiento de Benicull (dirección y teléfono)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bar+El+Casino+Plaza+Beata+In%C3%A9s+12+Benicull+de+X%C3%BAquer" rel="noopener noreferrer">Google Maps</a></p>
+            </li>
+            <li class="tarjeta-comer tarjeta-esmorzar" data-ambito="ruta" data-terraza="si" data-plaza="si" data-parque="no" data-pet="si" data-cremaet="si" data-busqueda="la llimoneria 4 7 5 35 resenas google la margot 26 dic 2026 ruta benicull polinya y albalat carrer cervantes 9 polinya de xuquer terraza plaza peatonal pet friendly cremaet bar de esmorzar y braseria en polinya de xuquer en el antiguo espacio de la fabrica de gaseosas la flor del jucar prepara carnes y embutidos a la brasa con pa torraet ofrece terraza exterior y admite perros las resenas citan el cremaet terraza si terraza exterior segun la margot el directorio gratuito y resenas de clientes plaza o parque infantil si la placa de l ajuntament es peatonal y queda a unos 64 m del local la placa major tambien peatonal queda a unos 80 m osm 26 de diciembre de 2026 no consta parque infantil a menos de 100 m precio orientativo por confirmar las fuentes consultadas no publican carta de esmorzar las resenas destacan la relacion calidad precio confirma el precio en el local cremaet si resenas de clientes recogidas por map24 y la margot citan el cremaet y el carajillo cremaet horario lunes a jueves de 8 00 a 13 00 y de 17 00 a 21 00 viernes de 8 00 a 13 00 y de 17 00 a 23 30 sabado de 8 00 a 21 00 domingo cerrado la margot y cylex actualizado el 3 de julio de 2026 telefono 662 487 594 perros si se admiten perros segun el directorio gratuito y la ficha de google maps confirma las normas del local la margot resenas map24 resenas directorio gratuito servicios google maps la llimoneria fuera terraza plaza peatonal pet friendly cremaet">
+              <div class="comer-cabecera">
+                <div class="comer-titulo">
+                  <h3>La Llimoneria</h3>
+                  <div class="valoracion-bloque">
+                    <a class="valoracion" href="https://www.lamargot.es/la-llimoneria-en-polinya-de-xuquer-provincia-de-valencia-valencia/" rel="noopener noreferrer" title="Google: 4,7 sobre 5 con 35 reseñas. Fuente: La Margot, ficha consultada el 26 de diciembre de 2026." aria-label="Valoración media de Google: 4,7 sobre 5, 35 reseñas. Fuente: La Margot, ficha consultada el 26 de diciembre de 2026.">
+                      <svg class="valoracion-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3 6.2 20.4l1.1-6.5L2.6 9.3l6.5-.9L12 2.5z"/></svg>
+                      <span class="valoracion-nota">4,7</span>
+                      <span class="valoracion-sobre" aria-hidden="true">/5</span>
+                      <span class="valoracion-resenas">35 reseñas</span>
+                    </a>
+                    <span class="valoracion-fuente">Google · La Margot, 26 dic 2026</span>
+                  </div>
+                </div>
+                <span class="insignia insignia-precio">Por confirmar</span>
+              </div>
+              <p class="comer-zona">Ruta <a href="rutas/benicull-polinya-albalat.html#esmorzar">Benicull, Polinyà y Albalat</a> · Carrer Cervantes, 9 · Polinyà de Xúquer</p>
+              <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span><span class="insignia insignia-servicio">Plaza peatonal</span><span class="insignia insignia-servicio">Pet Friendly</span><span class="insignia insignia-servicio">Cremaet</span></p>
+              <p class="esmorzar-desc">Bar de «esmorzar» y brasería en Polinyà de Xúquer, en el antiguo espacio de la fábrica de gaseosas La Flor del Júcar. Prepara carnes y embutidos a la brasa con pa torraet, ofrece terraza exterior y admite perros; las reseñas citan el cremaet.</p>
+              <ul class="comer-datos">
+                <li><strong>Terraza:</strong> Sí, terraza exterior según La Margot, el directorio gratuito y reseñas de clientes; una reseña destaca la terraza para los días soleados.</li>
+                <li><strong>Plaza o parque infantil:</strong> Sí: la Plaça de l&#x27;Ajuntament es peatonal y queda a unos 64 m del local; la Plaça Major, también peatonal, queda a unos 80 m (OpenStreetMap, 26 de diciembre de 2026). No consta parque infantil a menos de 100 m en OpenStreetMap (consultado el 26 de diciembre de 2026).</li>
+                <li><strong>Precio orientativo:</strong> Por confirmar: las fuentes consultadas no publican carta de «esmorzar». Las reseñas destacan la relación calidad-precio; confirma el precio en el local.</li>
+                <li><strong>Cremaet:</strong> Sí, reseñas de clientes recogidas por Map24 y La Margot citan el cremaet y el carajillo cremaet.</li>
+                <li><strong>Horario:</strong> Lunes a jueves de 8:00 a 13:00 y de 17:00 a 21:00; viernes de 8:00 a 13:00 y de 17:00 a 23:30; sábado de 8:00 a 21:00; domingo cerrado (La Margot y Cylex, actualizado el 3 de julio de 2026). Confírmalo antes de ir. Teléfono: 662 487 594.</li>
+                <li><strong>Perros:</strong> Sí, se admiten perros según el directorio gratuito y la ficha de Google Maps; confirma las normas del local.</li>
+              </ul>
+              <p class="comer-enlaces"><a href="https://www.lamargot.es/la-llimoneria-en-polinya-de-xuquer-provincia-de-valencia-valencia/" rel="noopener noreferrer">La Margot (reseñas y horario)</a> · <a href="https://map24.es/1/valencian-community/521660" rel="noopener noreferrer">Map24 (reseñas)</a> · <a href="https://fontanero.directoriogratis.es/la-llimoneria/" rel="noopener noreferrer">Directorio Gratis (terraza y servicios)</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Llimoneria+Carrer+Cervantes+9+Poliny%C3%A0+de+X%C3%BAquer" rel="noopener noreferrer">Google Maps</a></p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="ruta-bares-bloque" aria-labelledby="ruta-bares-riola-fortaleny-llaury-favara">
+          <div class="ruta-bares-cabecera">
+            <h3 id="ruta-bares-riola-fortaleny-llaury-favara"><a href="rutas/riola-fortaleny-llaury-favara.html#esmorzar">Riola, Fortaleny, Llaurí y Favara</a></h3>
+            <p>Bar La Creu en Fortaleny, con terraza amplia y precios económicos.</p>
+          </div>
+          <ul class="rejilla-comer">
+            <li class="tarjeta-comer tarjeta-esmorzar" data-ambito="ruta" data-terraza="si" data-plaza="no" data-parque="no" data-pet="no" data-cremaet="no" data-busqueda="bar la creu ruta riola fortaleny llauri y favara carrer del caminas 1 fortaleny terraza bar y cafeteria de pueblo con terraza amplia, cervezas, cafes y algun plato sencillo tiene futbolin y diana terraza si terraza amplia plaza o parque infantil no verificado a menos de 100 m en esta revision precio orientativo de 1 a 10 euros por persona cremaet no confirmado en las fuentes consultadas; pregunta al pedir perros no consta admision publicada; pregunta al llegar telefono 691 90 11 83 sluurpy google maps">
+              <div class="comer-cabecera">
+                <div class="comer-titulo">
+                  <h3>Bar La Creu</h3>
+                </div>
+                <span class="insignia insignia-precio">1–10 €</span>
+              </div>
+              <p class="comer-zona">Ruta <a href="rutas/riola-fortaleny-llaury-favara.html#esmorzar">Riola, Fortaleny, Llaurí y Favara</a> · Carrer del Caminàs, 1 · Fortaleny</p>
+              <p class="bar-servicios" aria-label="Servicios confirmados"><span class="insignia insignia-servicio">Terraza</span></p>
+              <p class="esmorzar-desc">Bar y cafetería de pueblo con terraza amplia, cervezas, cafés y algún plato sencillo. Tiene futbolín y diana; el precio es económico. Teléfono: 691 90 11 83.</p>
+              <ul class="comer-datos">
+                <li><strong>Terraza:</strong> Sí, terraza amplia.</li>
+                <li><strong>Plaza o parque infantil:</strong> No verificado a menos de 100 m en esta revisión.</li>
+                <li><strong>Precio orientativo:</strong> De 1 a 10 € por persona según Distinto Restaurante.</li>
+                <li><strong>Cremaet:</strong> No confirmado en las fuentes consultadas; pregunta al pedir.</li>
+                <li><strong>Perros:</strong> No consta admisión publicada en las fuentes consultadas. Pregunta al llegar.</li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <p class="acciones-rutas-bares"><a class="boton" href="#bares">Ver los 28 bares y filtros</a> <a class="boton boton-secundario" href="index.html#rutas">Ver las veinte rutas</a></p>
         <p><a href="creditos.html">Créditos de las fotografías y paletas</a></p>
       </div>
     </div>
