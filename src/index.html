@@ -7,7 +7,7 @@
   <meta name="author" content="Shameless Vibecoder">
   <title>Rutitas — Rutas de escapada desde Sueca, «Pet Friendly»</title>
   <meta name="description"
-    content="Trece rutas «Pet Friendly» desde Sueca por la Comunitat Valenciana, con restaurantes con terraza por 20 € o menos, 26 bares de «esmorzar» y 126 fichas premiadas.">
+    content="Diecisiete rutas «Pet Friendly» desde Sueca por la Comunitat Valenciana, con restaurantes con terraza por 20 € o menos, 26 bares de «esmorzar» y 126 fichas premiadas.">
   <meta name="theme-color" content="#F3EBDA">
   <link rel="stylesheet" href="styles.css?v=20261226-1">
   <script src="main.js?v=20261226-1" defer></script>
@@ -61,14 +61,14 @@
       <div class="contenedor hero-contenido">
         <p class="etiqueta">Guía de escapadas «Pet Friendly»</p>
         <h1 id="titulo-portada">Rutitas: un día de ruta desde Sueca</h1>
-        <p class="entradilla">Trece rutas a menos de hora y media en coche desde Sueca para conocer la zona como local:
+        <p class="entradilla">Diecisiete rutas a menos de hora y media en coche desde Sueca para conocer la zona como local:
           patrimonio, mar, arrozales, ciudades y pueblos con puntos de interés comprobados. Cada ruta incluye el sello
           «Pet Friendly», restaurantes con terraza a 20 € o menos por persona y una selección de bares de «esmorzar».
         </p>
         <ul class="hero-datos" aria-label="Datos de la guía">
-          <li><strong>13</strong>rutas publicadas</li>
+          <li><strong>17</strong>rutas publicadas</li>
           <li><strong>10–12</strong>rutas nuevas al año</li>
-          <li><strong>34</strong>puntos de interés</li>
+          <li><strong>46</strong>puntos de interés</li>
           <li><strong>26</strong>bares de «esmorzar»</li>
           <li><strong>126</strong>fichas de bares premiados</li>
           <li><strong>≤ 1,5 h</strong>en coche desde Sueca</li>
@@ -128,9 +128,27 @@
           <button class="filtro" type="button" data-filter="ciudad" aria-pressed="false">Ciudad</button>
           <button class="filtro" type="button" data-filter="pueblos" aria-pressed="false">Pueblos</button>
         </div>
-        <p class="filtros-estado" id="filtros-estado" role="status" aria-live="polite">Mostrando 13 rutas.</p>
+        <p class="filtros-estado" id="filtros-estado" role="status" aria-live="polite">Mostrando 17 rutas.</p>
 
         <ul class="rejilla-rutas" aria-label="Listado de rutas">
+          <li>
+            <article class="tarjeta-ruta" data-category="naturaleza patrimonio pueblos">
+              <figure>
+                <img src="assets/img/sueca-sant-pere.jpg" alt="Iglesia de San Pedro en el centro de Sueca" loading="lazy">
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <div class="tarjeta-meta">
+                  <span class="insignia insignia-tipo">Pueblo</span>
+                  <span class="insignia insignia-pet">«Pet Friendly»</span>
+                  <span class="insignia">En Sueca</span>
+                </div>
+                <h3><a href="rutas/sueca.html">Sueca</a></h3>
+                <p>Plaça de Sant Pere, Ayuntamiento y Els Porxets, mercat y paseo por el Ullal de Baldoví.</p>
+                <a class="enlace-ruta" href="rutas/sueca.html">Ver ruta de Sueca</a>
+              </div>
+            </article>
+          </li>
+
           <li>
             <article class="tarjeta-ruta" data-category="mar">
               <figure>
@@ -151,6 +169,42 @@
           </li>
 
           <li>
+            <article class="tarjeta-ruta" data-category="ciudad patrimonio">
+              <figure>
+                <img src="assets/img/alzira-muralla.jpg" alt="Restos de la muralla almohade de Alzira" loading="lazy">
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <div class="tarjeta-meta">
+                  <span class="insignia insignia-tipo">Ciudad</span>
+                  <span class="insignia insignia-pet">«Pet Friendly»</span>
+                  <span class="insignia">20 min</span>
+                </div>
+                <h3><a href="rutas/alzira.html">Alzira</a></h3>
+                <p>La Vila y las murallas, Plaça Major, Parc de l’Alquenència y terrazas en el centro.</p>
+                <a class="enlace-ruta" href="rutas/alzira.html">Ver ruta de Alzira</a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="tarjeta-ruta" data-category="patrimonio pueblos">
+              <figure>
+                <img src="assets/img/algemesi-placa-major.jpg" alt="Plaza Mayor de Algemesí con la Basílica de Sant Jaume" loading="lazy">
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <div class="tarjeta-meta">
+                  <span class="insignia insignia-tipo">Pueblo</span>
+                  <span class="insignia insignia-pet">«Pet Friendly»</span>
+                  <span class="insignia">20 min</span>
+                </div>
+                <h3><a href="rutas/algemesi.html">Algemesí</a></h3>
+                <p>Plaça Major y Basílica, carrers de volta, Capella de la Troballa y paseo del riu Magre.</p>
+                <a class="enlace-ruta" href="rutas/algemesi.html">Ver ruta de Algemesí</a>
+              </div>
+            </article>
+          </li>
+
+          <li>
             <article class="tarjeta-ruta" data-category="naturaleza">
               <figure>
                 <img src="assets/img/albufera-pujol.jpg"
@@ -166,6 +220,24 @@
                 <p>Mirador de la Gola del Pujol, barracas de El Palmar y la ermita de la Muntanyeta dels Sants entre
                   arrozales.</p>
                 <a class="enlace-ruta" href="rutas/albufera.html">Ver ruta de la Albufera</a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="tarjeta-ruta" data-category="patrimonio pueblos">
+              <figure>
+                <img src="assets/img/carcaixent-ajuntament.jpg" alt="Ayuntamiento de Carcaixent en la plaza Mayor" loading="lazy">
+              </figure>
+              <div class="tarjeta-cuerpo">
+                <div class="tarjeta-meta">
+                  <span class="insignia insignia-tipo">Pueblo</span>
+                  <span class="insignia insignia-pet">«Pet Friendly»</span>
+                  <span class="insignia">25 min</span>
+                </div>
+                <h3><a href="rutas/carcaixent.html">Carcaixent</a></h3>
+                <p>Plaça Major, Magatzem de Ribera, Parc Navarro Daràs y la ruta del modernismo.</p>
+                <a class="enlace-ruta" href="rutas/carcaixent.html">Ver ruta de Carcaixent</a>
               </div>
             </article>
           </li>
@@ -473,7 +545,7 @@
         <div class="seccion-cabecera">
           <p class="etiqueta">Guía de «esmorzar»</p>
           <h2 id="titulo-esmorzar">«Esmorzar» valenciano: 26 bares y 126 premios</h2>
-          <p>La guía propia de «esmorzar» reúne 26 bares comprobados: 13 en las rutas publicadas y 13 fuera de ruta.
+          <p>La guía propia de «esmorzar» reúne 26 bares comprobados: 16 en las rutas publicadas (con Bar España repetido en Albufera y Sueca) y 10 fuera de ruta.
             Tiene filtros por terraza, plaza peatonal, parque infantil, pet friendly y cremaet, 126 fichas premiadas con
             Cacau d'Or y mejor cremaet tradicional, y una pestaña de visitados con notas propias.</p>
         </div>
@@ -531,7 +603,7 @@
         <div class="seccion-cabecera">
           <p class="etiqueta">Restaurantes</p>
           <h2 id="titulo-restaurantes">Restaurantes: notas personales de nuestras visitas</h2>
-          <p>Los restaurantes con terraza de las trece rutas ya tienen su directorio propio. Las fichas de visitados se crean cuando hacemos una visita y anotamos la experiencia, con fotos propias y una nota personal. No aceptamos patrocinios y el sitio funciona como bloc de notas personal.</p>
+          <p>Los restaurantes con terraza de las diecisiete rutas ya tienen su directorio propio. Las fichas de visitados se crean cuando hacemos una visita y anotamos la experiencia, con fotos propias y una nota personal. No aceptamos patrocinios y el sitio funciona como bloc de notas personal.</p>
         </div>
         <p class="acciones-seccion"><a class="boton" href="restaurantes.html">Explorar restaurantes</a>
           <a class="boton boton-secundario" href="declaracion.html">Leer la declaración personal</a></p>
@@ -543,15 +615,15 @@
         <div class="seccion-cabecera">
           <p class="etiqueta">Viajar con perro</p>
           <h2 id="titulo-pet">«Pet Friendly» y consejos antes de salir</h2>
-          <p>Las trece rutas llevan el sello «Pet Friendly» porque se pueden recorrer al aire libre con tu perro. En
+          <p>Las diecisiete rutas llevan el sello «Pet Friendly» porque se pueden recorrer al aire libre con tu perro. En
             cada ruta hay una sección «Con tu perro», una lista de restaurantes con terraza por 20 € o menos por persona
             y enlaces a las fuentes oficiales.</p>
         </div>
         <ul class="rejilla-tres">
           <li class="tarjeta-simple">
             <h3>Sello «Pet Friendly»</h3>
-            <p>Todas las rutas incluyen paseos y miradores exteriores. En monumentos, museos, barcas y playas hay
-              normativa propia: consúltala antes para evitar sorpresas.</p>
+            <p>Todas las rutas incluyen paseos, plazas y miradores exteriores. Los interiores de monumentos, museos o
+              mercados se visitan por turnos, como opción secundaria y no preferente; confirma la norma en el acceso.</p>
           </li>
           <li class="tarjeta-simple">
             <h3>Terrazas por 20 € o menos</h3>
@@ -560,8 +632,9 @@
           </li>
           <li class="tarjeta-simple">
             <h3>Perros en restaurantes</h3>
-            <p>Cuando una fuente confirma que el local admite perros lo indicamos; en el resto, llama antes de reservar.
-              Lleva correa, agua y respeta las zonas donde no pueden entrar.</p>
+            <p>Cuando una fuente confirma que el local admite perros lo indicamos; en el resto, se deja la terraza
+              como pendiente de confirmar y se anota en la próxima valoración. Un 1 en la pregunta pet-friendly de las
+              valoraciones propias significa que el local no admite perros en ninguna zona.</p>
           </li>
           <li class="tarjeta-simple">
             <h3>Horarios y ritmo</h3>
