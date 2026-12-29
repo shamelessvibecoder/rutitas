@@ -1237,7 +1237,8 @@ a:hover {
   font-size: 0.95rem;
 }
 
-.tarjeta-esmorzar .comer-datos {
+.tarjeta-esmorzar .comer-datos,
+.tarjeta-cafeteria .comer-datos {
   margin-bottom: 0.9rem;
 }
 
@@ -2090,7 +2091,8 @@ a:hover {
 }
 
 /* Fichas de bares plegables */
-.tarjeta-esmorzar { align-self: start; }
+.tarjeta-esmorzar,
+.tarjeta-cafeteria { align-self: start; }
 .ficha-plegada .esmorzar-desc {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -2119,14 +2121,16 @@ a:hover {
 }
 
 /* Tarjetas con ficha detallada y galería de fotos 1:1 */
-.tarjeta-esmorzar[data-ficha-detalle] .esmorzar-desc {
+.tarjeta-esmorzar[data-ficha-detalle] .esmorzar-desc,
+.tarjeta-cafeteria[data-ficha-detalle] .esmorzar-desc {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
 }
 
-.tarjeta-esmorzar[data-ficha-detalle] .comer-datos {
+.tarjeta-esmorzar[data-ficha-detalle] .comer-datos,
+.tarjeta-cafeteria[data-ficha-detalle] .comer-datos {
   display: none;
 }
 

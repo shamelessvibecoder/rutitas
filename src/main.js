@@ -472,6 +472,105 @@
     actualizarRestaurantes();
   }
 
+  var listaCafeterias = document.getElementById("lista-cafeterias");
+  if (listaCafeterias) {
+    var tarjetasCafeteria = Array.prototype.slice.call(
+      listaCafeterias.querySelectorAll(".tarjeta-cafeteria")
+    );
+    var buscadorCafeterias = document.getElementById("buscador-cafeterias");
+    var ambitoCafeterias = document.getElementById("filtro-ambito-cafeterias");
+    var botonesRasgoCafeteria = Array.prototype.slice.call(
+      document.querySelectorAll("[data-filtro-cafeteria]")
+    );
+    var estadoCafeterias = document.getElementById("cafeterias-estado");
+    var vacioCafeterias = document.getElementById("cafeterias-filtro-vacio");
+    var limpiarCafeterias = document.getElementById("limpiar-cafeterias");
+    var totalCafeterias = tarjetasCafeteria.length;
+
+    var actualizarCafeterias = function () {
+      var terminos = normalizar(buscadorCafeterias ? buscadorCafeterias.value : "")
+        .split(" ")
+        .filter(Boolean);
+      var ambito = ambitoCafeterias ? ambitoCafeterias.value : "todos";
+      var rasgos = botonesRasgoCafeteria
+        .filter(function (boton) {
+          return boton.getAttribute("aria-pressed") === "true";
+        })
+        .map(function (boton) {
+          return boton.getAttribute("data-filtro-cafeteria");
+        });
+      var visibles = 0;
+
+      tarjetasCafeteria.forEach(function (tarjeta) {
+        var mostrar = true;
+        if (ambito !== "todos" && tarjeta.getAttribute("data-ambito") !== ambito) {
+          mostrar = false;
+        }
+        if (mostrar) {
+          mostrar = rasgos.every(function (rasgo) {
+            return cumpleRasgoLocal(tarjeta, rasgo);
+          });
+        }
+        if (mostrar && terminos.length) {
+          var busqueda = tarjeta.getAttribute("data-busqueda") || "";
+          mostrar = terminos.every(function (termino) {
+            return busqueda.indexOf(termino) !== -1;
+          });
+        }
+        tarjeta.hidden = !mostrar;
+        if (mostrar) {
+          visibles += 1;
+        }
+      });
+
+      if (estadoCafeterias) {
+        estadoCafeterias.textContent =
+          "Mostrando " +
+          visibles +
+          " de " +
+          totalCafeterias +
+          (totalCafeterias === 1 ? " cafetería." : " cafeterías.");
+      }
+      if (vacioCafeterias) {
+        vacioCafeterias.hidden = visibles !== 0 || totalCafeterias === 0;
+      }
+    };
+
+    botonesRasgoCafeteria.forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        var activo = boton.getAttribute("aria-pressed") === "true";
+        boton.setAttribute("aria-pressed", activo ? "false" : "true");
+        actualizarCafeterias();
+      });
+    });
+
+    if (buscadorCafeterias) {
+      buscadorCafeterias.addEventListener("input", actualizarCafeterias);
+    }
+    if (ambitoCafeterias) {
+      ambitoCafeterias.addEventListener("change", actualizarCafeterias);
+    }
+    if (limpiarCafeterias) {
+      limpiarCafeterias.addEventListener("click", function () {
+        if (buscadorCafeterias) {
+          buscadorCafeterias.value = "";
+        }
+        if (ambitoCafeterias) {
+          ambitoCafeterias.value = "todos";
+        }
+        botonesRasgoCafeteria.forEach(function (boton) {
+          boton.setAttribute("aria-pressed", "false");
+        });
+        actualizarCafeterias();
+        if (buscadorCafeterias) {
+          buscadorCafeterias.focus();
+        }
+      });
+    }
+
+    actualizarCafeterias();
+  }
+
   var barrasPestanas = Array.prototype.slice.call(
     document.querySelectorAll(".barra-pestanas")
   );
